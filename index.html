@@ -192,6 +192,16 @@
         .card-interactive { transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease; }
         .card-interactive:hover { transform: translateY(-6px); box-shadow: 0 16px 32px -8px rgba(0, 0, 0, 0.12); }
 
+        .comparison-frame { --compare-position: 50%; }
+        .comparison-before {
+            clip-path: inset(0 calc(100% - var(--compare-position)) 0 0);
+        }
+        .comparison-handle {
+            left: var(--compare-position);
+            touch-action: none;
+            transform: translateX(-50%);
+        }
+
         @keyframes spin { to { transform: rotate(360deg); } }
         .spinner { width: 36px; height: 36px; border: 3px solid rgba(255,255,255,0.25); border-top-color: #fff; border-radius: 50%; animation: spin 0.8s linear infinite; }
 
@@ -312,6 +322,7 @@
             <button onclick="scrollToTop()" class="font-bold text-lg tracking-tight">박상욱</button>
             <div class="nav-desktop space-x-6 text-sm font-semibold text-toss-textSecondary dark:text-dark-textSecondary hidden sm:flex items-center">
                 <button data-spy="skills-section" onclick="scrollToSection('skills-section')" class="hover:text-toss-blue transition">핵심 기술</button>
+                <button data-spy="ai-commercial-section" onclick="scrollToSection('ai-commercial-section')" class="hover:text-toss-blue transition">AI 광고</button>
                 <button data-spy="documentary-section" onclick="scrollToSection('documentary-section')" class="hover:text-toss-blue transition">KBS 다큐</button>
                 <button data-spy="youtube-section" onclick="scrollToSection('youtube-section')" class="hover:text-toss-blue transition">유튜브 제작</button>
                 <button data-spy="ecommerce-section" onclick="scrollToSection('ecommerce-section')" class="hover:text-toss-blue transition">라이브커머스</button>
@@ -365,6 +376,7 @@
         <div id="mobileMenu" class="hidden sm:hidden border-t border-toss-border/60 dark:border-dark-border/60 bg-white dark:bg-dark-surface px-6 py-3">
             <div class="flex flex-col text-sm font-semibold text-toss-textSecondary dark:text-dark-textSecondary">
                 <button data-spy="skills-section" onclick="mobileNav('skills-section')" class="text-left py-3 border-b border-toss-borderLight dark:border-dark-borderLight">핵심 기술</button>
+                <button data-spy="ai-commercial-section" onclick="mobileNav('ai-commercial-section')" class="text-left py-3 border-b border-toss-borderLight dark:border-dark-borderLight">AI 광고</button>
                 <button data-spy="documentary-section" onclick="mobileNav('documentary-section')" class="text-left py-3 border-b border-toss-borderLight dark:border-dark-borderLight">KBS 다큐</button>
                 <button data-spy="youtube-section" onclick="mobileNav('youtube-section')" class="text-left py-3 border-b border-toss-borderLight dark:border-dark-borderLight">유튜브 제작</button>
                 <button data-spy="ecommerce-section" onclick="mobileNav('ecommerce-section')" class="text-left py-3 border-b border-toss-borderLight dark:border-dark-borderLight">라이브커머스</button>
@@ -423,7 +435,7 @@
             뉴미디어 1인 제작 파이프라인(기획·조명·촬영·오디오·편집)으로 검증된 결과물을 만듭니다.
         </p>
         <div class="reveal-on-scroll pt-3 flex flex-wrap justify-center gap-3">
-            <button onclick="scrollToSection('documentary-section')" class="px-6 py-3.5 rounded-2xl bg-toss-blue hover:bg-toss-blueHover text-white font-semibold shadow-md active:scale-95 transition">주요 프로젝트 보기</button>
+            <button onclick="scrollToSection('ai-commercial-section')" class="px-6 py-3.5 rounded-2xl bg-toss-blue hover:bg-toss-blueHover text-white font-semibold shadow-md active:scale-95 transition">주요 프로젝트 보기</button>
             <button onclick="openContactModal()" class="px-6 py-3.5 rounded-2xl bg-white dark:bg-dark-surface border border-toss-border dark:border-dark-border hover:bg-gray-50 dark:hover:bg-dark-surfaceHover font-semibold shadow-sm active:scale-95 transition">이력 및 연락처</button>
             <button onclick="saveAsPDF()" class="btn-pdf-export px-6 py-3.5 rounded-2xl bg-toss-blueLight dark:bg-blue-950/60 text-toss-blue font-semibold border border-blue-200/50 dark:border-blue-800/40 hover:bg-toss-blue hover:text-white transition shadow-sm active:scale-95 flex items-center gap-1.5">
                 <span>PDF 저장</span>
@@ -507,6 +519,74 @@
                     <p class="text-[11px] text-toss-textMuted dark:text-dark-textMuted">정보 전달용 인포그래픽 2D 모션, 타이틀 애니메이션, 키잉 합성</p>
                 </div>
             </div>
+        </div>
+    </section>
+
+    <!-- 대표 AI 광고 프로젝트 -->
+    <section id="ai-commercial-section" class="py-24 px-6 max-w-5xl mx-auto space-y-10 reveal-on-scroll">
+        <div class="space-y-4 border-b border-toss-border dark:border-dark-border pb-6">
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-toss-blueLight dark:bg-blue-950/60 text-toss-blue text-xs font-semibold border border-blue-200/50 dark:border-blue-800/40">
+                ✦ 100% Generative AI · 30 Cuts · 00:41
+            </div>
+            <div class="space-y-2">
+                <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">EMBER CRAFT — Artisanal Burger 41s Commercial (100% Generative AI)</h2>
+                <p class="text-sm font-semibold text-toss-textSecondary dark:text-dark-textSecondary">1인 총괄 (기획·연출·AI 비주얼/사운드 생성·편집·DI 색보정) <span class="mx-1 text-toss-textMuted">/</span> 러닝타임 00:41 (30 Cuts)</p>
+            </div>
+            <p class="max-w-4xl text-sm sm:text-base leading-relaxed text-toss-textSecondary dark:text-dark-textSecondary">
+                실사 촬영 소스 없이 100% 생성형 AI 에셋만으로 상업 TVC 수준의 시네마틱 룩앤필과 시청각 리듬을 구현한 수제 버거 브랜드 광고입니다. AI 영상 특유의 계조 뭉침(밴딩)과 컷 간 색감 편차를 극복하기 위해 다빈치 리졸브 노드 색보정 파이프라인과 35mm 필름 그레인 매칭을 적용해 실사 카메라 센서 질감을 완성했습니다.
+            </p>
+        </div>
+
+        <div class="overflow-hidden rounded-3xl border border-toss-border/80 dark:border-dark-border bg-black shadow-xl">
+            <video class="block w-full aspect-video" controls playsinline preload="metadata" aria-label="EMBER CRAFT 최종 완성본 영상">
+                <source src="videos/ember-craft-final.mp4" type="video/mp4">
+                브라우저가 HTML 비디오 재생을 지원하지 않습니다.
+            </video>
+        </div>
+
+        <div class="space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                <div>
+                    <h3 class="text-lg sm:text-xl font-bold">Color Grade Before &amp; After</h3>
+                    <p class="text-sm text-toss-textSecondary dark:text-dark-textSecondary mt-1">드래그하여 원본 AI 영상과 최종 색보정 결과를 비교해 보세요.</p>
+                </div>
+                <span class="text-xs font-mono font-semibold text-toss-textMuted dark:text-dark-textMuted">RAW AI <span class="mx-1">↔</span> COLOR GRADED + 35MM GRAIN</span>
+            </div>
+            <div id="emberComparison" class="comparison-frame relative aspect-video w-full overflow-hidden rounded-3xl border border-toss-border/80 dark:border-dark-border bg-black shadow-xl" style="--compare-position: 50%;" aria-label="색보정 전후 영상 비교">
+                <video id="emberAfterVideo" class="absolute inset-0 h-full w-full object-contain" src="videos/ember-craft-final.mp4" autoplay muted loop playsinline preload="auto" aria-label="최종 색보정 영상"></video>
+                <video id="emberBeforeVideo" class="comparison-before absolute inset-0 h-full w-full object-contain" src="videos/ember-craft-before.mp4" autoplay muted loop playsinline preload="auto" aria-label="색보정 전 원본 AI 영상"></video>
+
+                <span class="pointer-events-none absolute left-4 top-4 z-10 rounded-full bg-black/70 px-3 py-1.5 text-[10px] sm:text-xs font-bold tracking-wide text-white">RAW AI</span>
+                <span class="pointer-events-none absolute right-4 top-4 z-10 rounded-full bg-black/70 px-3 py-1.5 text-[10px] sm:text-xs font-bold tracking-wide text-white">COLOR GRADED + 35MM GRAIN</span>
+                <div class="comparison-handle absolute inset-y-0 z-20 flex w-10 cursor-ew-resize items-center justify-center" role="slider" tabindex="0" aria-label="Before와 After 비교 비율" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="Before 50%, After 50%">
+                    <span class="h-full w-0.5 bg-white shadow-[0_0_8px_rgba(0,0,0,0.7)]" aria-hidden="true"></span>
+                    <span class="absolute flex h-10 w-10 items-center justify-center rounded-full border-2 border-white bg-black/70 text-white shadow-lg" aria-hidden="true">
+                        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 5l-5 7 5 7M16 5l5 7-5 7"/></svg>
+                    </span>
+                </div>
+            </div>
+            <p id="emberCompareStatus" class="min-h-5 text-xs text-toss-textMuted dark:text-dark-textMuted" role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="rounded-3xl border border-toss-border/80 dark:border-dark-border bg-white dark:bg-dark-surface p-6 sm:p-8 shadow-sm">
+            <h3 class="text-lg font-bold border-b border-toss-borderLight dark:border-dark-borderLight pb-4">제작 파이프라인</h3>
+            <ol class="mt-6 grid gap-6 md:grid-cols-3">
+                <li class="space-y-2">
+                    <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-toss-blueLight dark:bg-blue-950/60 text-toss-blue text-sm font-extrabold">1</span>
+                    <h4 class="text-sm font-bold">비주얼 &amp; 모션 생성</h4>
+                    <p class="text-xs leading-relaxed text-toss-textSecondary dark:text-dark-textSecondary">Gemini API 및 Google Flow로 30개 컷의 구도와 조명 톤을 일관되게 설계했습니다.</p>
+                </li>
+                <li class="space-y-2">
+                    <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-toss-blueLight dark:bg-blue-950/60 text-toss-blue text-sm font-extrabold">2</span>
+                    <h4 class="text-sm font-bold">사운드 디자인 &amp; 자동화</h4>
+                    <p class="text-xs leading-relaxed text-toss-textSecondary dark:text-dark-textSecondary">VS Code에서 ElevenLabs API 스크립트를 구축해 7파트 중저음 나레이션과 컷별 SFX를 일괄 생성·매칭했습니다.</p>
+                </li>
+                <li class="space-y-2">
+                    <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-toss-blueLight dark:bg-blue-950/60 text-toss-blue text-sm font-extrabold">3</span>
+                    <h4 class="text-sm font-bold">편집 &amp; DI 색보정 (DaVinci Resolve)</h4>
+                    <p class="text-xs leading-relaxed text-toss-textSecondary dark:text-dark-textSecondary">앰버 오렌지 &amp; 매트 블랙 톤 매칭, 35mm 필름 그레인 적용, 오디오 덕킹 마스터링을 진행했습니다.</p>
+                </li>
+            </ol>
         </div>
     </section>
 
@@ -912,6 +992,97 @@
                 }
             }, { passive: true });
         }
+
+        // ===== EMBER CRAFT 색보정 비교 플레이어 =====
+        (function () {
+            const frame = document.getElementById('emberComparison');
+            const before = document.getElementById('emberBeforeVideo');
+            const after = document.getElementById('emberAfterVideo');
+            const handle = frame && frame.querySelector('.comparison-handle');
+            const status = document.getElementById('emberCompareStatus');
+            if (!frame || !before || !after || !handle || !status) return;
+
+            let position = 50;
+            let syncFrame = null;
+            function setPosition(value) {
+                position = Math.min(100, Math.max(0, value));
+                frame.style.setProperty('--compare-position', `${position}%`);
+                handle.setAttribute('aria-valuenow', String(Math.round(position)));
+                handle.setAttribute('aria-valuetext', `Before ${Math.round(position)}%, After ${100 - Math.round(position)}%`);
+            }
+            function updatePosition(clientX) {
+                const bounds = frame.getBoundingClientRect();
+                setPosition(((clientX - bounds.left) / bounds.width) * 100);
+            }
+            function syncTime() {
+                if (before.readyState < 1 || after.readyState < 1) return;
+                if (Math.abs(before.currentTime - after.currentTime) > 0.12) {
+                    try {
+                        after.currentTime = before.currentTime;
+                    } catch (error) {
+                        status.textContent = '비교 영상의 재생 시점을 동기화하지 못했습니다.';
+                    }
+                }
+            }
+            function syncPlayback(source, target) {
+                if (source.paused) {
+                    if (!target.paused) target.pause();
+                    return;
+                }
+                if (target.paused) {
+                    target.play().catch(() => {
+                        status.textContent = '비교 영상 자동 재생이 차단되었습니다. 영상 영역을 눌러 재생해 주세요.';
+                    });
+                }
+            }
+            function syncWhilePlaying() {
+                syncFrame = null;
+                syncTime();
+                if (!before.paused && !before.ended) syncFrame = requestAnimationFrame(syncWhilePlaying);
+            }
+
+            before.addEventListener('play', () => {
+                syncPlayback(before, after);
+                if (syncFrame === null) syncFrame = requestAnimationFrame(syncWhilePlaying);
+            });
+            after.addEventListener('play', () => syncPlayback(after, before));
+            before.addEventListener('pause', () => syncPlayback(before, after));
+            after.addEventListener('pause', () => syncPlayback(after, before));
+            before.addEventListener('timeupdate', syncTime);
+            before.addEventListener('seeked', syncTime);
+            before.addEventListener('loadedmetadata', syncTime);
+            after.addEventListener('loadedmetadata', syncTime);
+            before.addEventListener('error', () => {
+                status.textContent = '색보정 전 영상(videos/ember-craft-before.mp4)을 불러오지 못했습니다.';
+            });
+            after.addEventListener('error', () => {
+                status.textContent = '최종 색보정 영상(videos/ember-craft-final.mp4)을 불러오지 못했습니다.';
+            });
+            before.addEventListener('ended', () => {
+                if (syncFrame !== null) cancelAnimationFrame(syncFrame);
+                syncFrame = null;
+            });
+
+            handle.addEventListener('pointerdown', (event) => {
+                if (event.button !== undefined && event.button !== 0) return;
+                event.preventDefault();
+                handle.setPointerCapture(event.pointerId);
+                updatePosition(event.clientX);
+            });
+            handle.addEventListener('pointermove', (event) => {
+                if (handle.hasPointerCapture(event.pointerId)) updatePosition(event.clientX);
+            });
+            handle.addEventListener('keydown', (event) => {
+                let next = position;
+                if (event.key === 'ArrowLeft' || event.key === 'ArrowDown') next -= event.shiftKey ? 5 : 1;
+                else if (event.key === 'ArrowRight' || event.key === 'ArrowUp') next += event.shiftKey ? 5 : 1;
+                else if (event.key === 'Home') next = 0;
+                else if (event.key === 'End') next = 100;
+                else return;
+                event.preventDefault();
+                setPosition(next);
+            });
+        })();
 
         // ===== PDF 다운로드 (인쇄 호출) =====
         function saveAsPDF() {
@@ -1518,7 +1689,7 @@
         function toggleRec() { if (recOn) stopRec(); else startRec(); }
 
         // ===== 스크롤 진행 바 & 플레이헤드 & 스크롤스파이 =====
-        const spyIds = ['skills-section', 'documentary-section', 'youtube-section', 'ecommerce-section', 'di-section', 'experience'];
+        const spyIds = ['skills-section', 'ai-commercial-section', 'documentary-section', 'youtube-section', 'ecommerce-section', 'di-section', 'experience'];
         const progressBar = document.getElementById('scrollProgress');
         const playheadNeedle = document.getElementById('playheadNeedle');
         let frameQueued = false, currentSpy = null;
