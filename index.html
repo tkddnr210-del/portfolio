@@ -1,0 +1,1643 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth" data-theme="blue">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>박상욱 | 영상 PD</title>
+    <meta name="description" content="5년차 영상 PD 박상욱 — KBS 다큐인사이트 조연출 7편, 지상파 DI 어시스트 470여 편, 유튜브·라이브커머스 1인 제작 포트폴리오.">
+    <meta name="theme-color" content="#3182F6">
+
+    <!-- 공유 미리보기 -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="박상욱 | 영상 PD 포트폴리오">
+    <meta property="og:description" content="기획부터 현장 연출, 정밀 후반까지. KBS 다큐 조연출 · 지상파 DI 어시스트 · 1인 제작 파이프라인.">
+    <meta property="og:image" content="https://park-sang-wook-portfolio.vercel.app/images/og-image.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233182F6'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23fff'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%23EF4444'/%3E%3C/svg%3E">
+
+    <!-- Spoqa Han Sans Neo 웹폰트 CDN -->
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link href="//spoqa.github.io/spoqa-han-sans/css/SpoqaHanSansNeo.css" rel="stylesheet" type="text/css">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 다크모드 & 테마 컬러 초기화 -->
+    <script>
+        (function () {
+            try {
+                var t = localStorage.getItem('theme');
+                if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                    document.documentElement.classList.add('dark');
+                }
+                var c = localStorage.getItem('di-theme') || 'blue';
+                document.documentElement.setAttribute('data-theme', c);
+            } catch (e) {}
+        })();
+    </script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        toss: {
+                            blue: 'var(--brand-color, #3182F6)',
+                            blueHover: 'var(--brand-hover, #1B64DA)',
+                            blueLight: 'var(--brand-light, #E8F3FF)',
+                            bg: '#F9FAFB',
+                            surface: '#FFFFFF',
+                            textPrimary: '#191F28',
+                            textSecondary: '#4E5968',
+                            textMuted: '#8B95A1',
+                            border: '#E5E8EB',
+                            borderLight: '#F2F4F6'
+                        },
+                        dark: {
+                            bg: '#121417',
+                            surface: '#1A1D23',
+                            surfaceHover: '#22262F',
+                            textPrimary: '#F2F4F6',
+                            textSecondary: '#A0A7B1',
+                            textMuted: '#6B7684',
+                            border: '#2C323B',
+                            borderLight: '#20242B'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Spoqa Han Sans Neo"', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'Roboto', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            --brand-color: #3182F6;
+            --brand-hover: #1B64DA;
+            --brand-light: #E8F3FF;
+        }
+        [data-theme="orange"] {
+            --brand-color: #F97316;
+            --brand-hover: #EA580C;
+            --brand-light: #FFF7ED;
+        }
+        [data-theme="emerald"] {
+            --brand-color: #10B981;
+            --brand-hover: #059669;
+            --brand-light: #ECFDF5;
+        }
+        [data-theme="teal"] {
+            --brand-color: #06B6D4;
+            --brand-hover: #0891B2;
+            --brand-light: #ECFEFF;
+        }
+
+        /* 단어 끊김 방지(keep-all) 및 텍스트 밸런스 적용 */
+        body { 
+            font-family: 'Spoqa Han Sans Neo', sans-serif; 
+            letter-spacing: -0.03em; 
+            word-break: keep-all; 
+            overflow-wrap: break-word;
+            transition: background-color 0.3s ease, color 0.3s ease; 
+        }
+        h1, h2, h3, h4, p {
+            word-break: keep-all;
+            text-wrap: balance;
+        }
+
+        section[id] { scroll-margin-top: 48px; }
+        :focus-visible { outline: 2px solid var(--brand-color); outline-offset: 2px; }
+
+        /* 커스텀 마우스 커서 */
+        #cursor-dot { pointer-events: none; position: fixed; top: 0; left: 0; width: 8px; height: 8px; background-color: var(--brand-color); border-radius: 50%; z-index: 9999; transform: translate(-50%, -50%); }
+        #cursor-ring { pointer-events: none; position: fixed; top: 0; left: 0; width: 32px; height: 32px; border: 1.5px solid var(--brand-color); opacity: 0.45; border-radius: 50%; z-index: 9998; transform: translate(-50%, -50%); transition: width 0.2s, height 0.2s, background-color 0.2s; }
+        .has-custom-cursor, .has-custom-cursor * { cursor: none !important; }
+        .has-custom-cursor #cursor-dot, .has-custom-cursor #cursor-ring { display: block; }
+        body.hovering #cursor-ring { width: 44px; height: 44px; background-color: color-mix(in srgb, var(--brand-color) 10%, transparent); opacity: 1; }
+
+        /* 도트 그래픽 전용 애니메이션 */
+        @keyframes pixelFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+        @keyframes recBlink { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
+        .pixel-cam-float { animation: pixelFloat 3s ease-in-out infinite; image-rendering: pixelated; }
+        .rec-dot-blink { animation: recBlink 1.2s infinite; }
+        .rec-live .rec-dot-blink { animation-duration: 0.5s; }
+        .rec-hint-live { color: #EF4444 !important; }
+
+        /* 선택 영역 색상 + 테마 색 연동 */
+        ::selection { background: var(--brand-light); color: var(--brand-color); }
+        html .bg-blue-50 { background-color: var(--brand-light); }
+        html .bg-blue-600 { background-color: var(--brand-hover); }
+        html .border-blue-200\/50 { border-color: color-mix(in srgb, var(--brand-color) 25%, transparent); }
+        html.dark .dark\:bg-blue-950\/60,
+        html.dark .dark\:bg-blue-950\/50 { background-color: color-mix(in srgb, var(--brand-color) 18%, transparent); }
+        html.dark .dark\:border-blue-800\/40 { border-color: color-mix(in srgb, var(--brand-color) 30%, transparent); }
+
+        /* 시네마스코프 모드 레이아웃 보정 */
+        nav { transition: top 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+        body.cinema-scope-active nav { top: 6.5vh; }
+        body.cinema-scope-active #btnScrollTop,
+        body.cinema-scope-active #nleBadge { bottom: calc(6.5vh + 1.5rem); }
+        body.cinema-scope-active #globalToast { bottom: calc(6.5vh + 5rem); }
+        body.cinema-scope-active #recOverlay { top: 6.5vh; bottom: 6.5vh; }
+        body.cinema-scope-active section[id] { scroll-margin-top: calc(6.5vh + 48px); }
+
+        /* 스크롤스파이 */
+        [data-spy].nav-active { color: var(--brand-color); font-weight: 700; }
+        .nav-desktop [data-spy] { position: relative; }
+        .nav-desktop [data-spy].nav-active::after { content: ''; position: absolute; left: 0; right: 0; bottom: -7px; height: 2.5px; border-radius: 2px; background: var(--brand-color); }
+
+        /* 타임라인 플레이헤드 바늘 */
+        #playheadNeedle {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 5px solid transparent;
+            border-right: 5px solid transparent;
+            border-top: 7px solid #EF4444;
+            transform: translateX(-50%);
+            z-index: 50;
+            pointer-events: none;
+            transition: left 0.05s linear;
+        }
+
+        /* 2.39:1 시네마스코프 레터박스 */
+        .cinema-bar {
+            position: fixed;
+            left: 0;
+            right: 0;
+            background: #000000;
+            z-index: 9995;
+            transition: height 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            pointer-events: none;
+        }
+        #cinemaBarTop { top: 0; height: 0; }
+        #cinemaBarBottom { bottom: 0; height: 0; }
+        body.cinema-scope-active #cinemaBarTop,
+        body.cinema-scope-active #cinemaBarBottom {
+            height: 6.5vh;
+        }
+
+        /* 시네마틱 스크롤 모션 */
+        .reveal-on-scroll {
+            opacity: 0;
+            transform: translateY(35px) scale(0.98);
+            filter: blur(6px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), filter 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: transform, opacity, filter;
+        }
+        .reveal-on-scroll.is-visible { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+
+        .card-interactive { transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease; }
+        .card-interactive:hover { transform: translateY(-6px); box-shadow: 0 16px 32px -8px rgba(0, 0, 0, 0.12); }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .spinner { width: 36px; height: 36px; border: 3px solid rgba(255,255,255,0.25); border-top-color: #fff; border-radius: 50%; animation: spin 0.8s linear infinite; }
+
+        @media (prefers-reduced-motion: reduce) {
+            html.scroll-smooth { scroll-behavior: auto; }
+            .reveal-on-scroll { opacity: 1; transform: none; filter: none; transition: none; will-change: auto; }
+            .pixel-cam-float, .rec-dot-blink, .spinner { animation: none; }
+            .card-interactive, .card-interactive:hover { transition: none; transform: none; }
+            *, *::before, *::after { transition-duration: 0.01ms !important; }
+        }
+
+        /* ===== 인쇄 및 PDF 저장 전용 스타일 (@media print) ===== */
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 14mm 10mm;
+            }
+            body {
+                background-color: #ffffff !important;
+                color: #191F28 !important;
+                font-size: 10pt;
+                word-break: keep-all !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            /* 웹 전용 UI 숨김 */
+            nav, 
+            #btnScrollTop, 
+            #cursor-dot, 
+            #cursor-ring, 
+            #scrollProgress, 
+            #playheadNeedle,
+            #recOverlay, 
+            #recFlash, 
+            #recHint, 
+            button[onclick*="Slide"], 
+            button[onclick*="Page"], 
+            #btnLoadMore, 
+            #btnCollapse, 
+            .pixel-cam-float,
+            .btn-pdf-export,
+            #keyboardHelpModal,
+            #nleBadge,
+            #globalToast,
+            .cinema-bar,
+            #contactModal,
+            #lightboxModal {
+                display: none !important;
+            }
+
+            #hero {
+                padding-top: 15px !important;
+                padding-bottom: 25px !important;
+            }
+            section {
+                padding-top: 20px !important;
+                padding-bottom: 20px !important;
+                page-break-inside: auto;
+            }
+
+            /* 슬라이더를 A4 문서용 2열 그리드로 정돈 */
+            #docuTrack, #ytPageTrack, #liveTrack {
+                display: grid !important;
+                grid-template-columns: repeat(2, 1fr) !important;
+                gap: 14px !important;
+                transform: none !important;
+            }
+            .yt-card, #docuTrack > div, #liveTrack > div {
+                width: 100% !important;
+                break-inside: avoid !important;
+                page-break-inside: avoid !important;
+                box-shadow: none !important;
+                border: 1px solid #E5E8EB !important;
+            }
+
+            .yt-card[aria-hidden="true"] {
+                display: none !important;
+            }
+
+            .card-interactive {
+                break-inside: avoid !important;
+                page-break-inside: avoid !important;
+                box-shadow: none !important;
+            }
+
+            .skill-bar {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            .reveal-on-scroll {
+                opacity: 1 !important;
+                transform: none !important;
+                filter: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-toss-bg text-toss-textPrimary dark:bg-dark-bg dark:text-dark-textPrimary antialiased">
+
+    <!-- 2.39:1 시네마스코프 마스킹 바 -->
+    <div id="cinemaBarTop" class="cinema-bar" aria-hidden="true"></div>
+    <div id="cinemaBarBottom" class="cinema-bar" aria-hidden="true"></div>
+
+    <div id="cursor-dot" class="hidden" aria-hidden="true"></div>
+    <div id="cursor-ring" class="hidden" aria-hidden="true"></div>
+
+    <!-- 네비게이션 -->
+    <nav class="fixed top-0 left-0 right-0 z-40 bg-white/85 dark:bg-dark-surface/85 backdrop-blur-md border-b border-toss-border/60 dark:border-dark-border/60" aria-label="주요 메뉴">
+        <!-- 스크롤 진행 바 & 타임라인 플레이헤드 침 -->
+        <div class="relative w-full h-[3px]">
+            <div id="scrollProgress" class="absolute top-0 left-0 h-full w-full bg-toss-blue origin-left will-change-transform" style="transform: scaleX(0);" aria-hidden="true"></div>
+            <div id="playheadNeedle" aria-hidden="true"></div>
+        </div>
+
+        <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
+            <button onclick="scrollToTop()" class="font-bold text-lg tracking-tight">박상욱</button>
+            <div class="nav-desktop space-x-6 text-sm font-semibold text-toss-textSecondary dark:text-dark-textSecondary hidden sm:flex items-center">
+                <button data-spy="skills-section" onclick="scrollToSection('skills-section')" class="hover:text-toss-blue transition">핵심 기술</button>
+                <button data-spy="documentary-section" onclick="scrollToSection('documentary-section')" class="hover:text-toss-blue transition">KBS 다큐</button>
+                <button data-spy="youtube-section" onclick="scrollToSection('youtube-section')" class="hover:text-toss-blue transition">유튜브 제작</button>
+                <button data-spy="ecommerce-section" onclick="scrollToSection('ecommerce-section')" class="hover:text-toss-blue transition">라이브커머스</button>
+                <button data-spy="di-section" onclick="scrollToSection('di-section')" class="hover:text-toss-blue transition">DI 크레딧</button>
+                <button data-spy="experience" onclick="scrollToSection('experience')" class="hover:text-toss-blue transition">경력</button>
+                <button onclick="openContactModal()" class="text-toss-blue font-bold">연락처</button>
+                <button onclick="saveAsPDF()" title="A4 PDF 규격으로 포트폴리오 다운로드 (단축키: P)" class="btn-pdf-export px-3 py-1 rounded-full bg-toss-blueLight dark:bg-blue-950/60 text-toss-blue text-xs font-bold border border-blue-200/50 dark:border-blue-800/40 hover:bg-toss-blue hover:text-white transition flex items-center gap-1">
+                    <span>PDF 저장</span>
+                    <span class="text-[10px]">⤓</span>
+                </button>
+            </div>
+
+            <div class="flex items-center gap-2 sm:gap-2.5">
+                <!-- 다크모드 토글 -->
+                <button onclick="toggleDarkMode()" aria-label="다크 모드 전환" title="다크 모드 (단축키: D)" class="p-2 rounded-2xl border border-toss-border dark:border-dark-border bg-white dark:bg-dark-surface hover:bg-gray-50 dark:hover:bg-dark-surfaceHover transition text-sm flex items-center gap-1 shadow-sm">
+                    <span id="darkIcon" aria-hidden="true">🌙</span>
+                </button>
+
+                <!-- 화면 설정(⋯): 컬러 프리셋 / 시네마스코프 / 단축키 안내 -->
+                <div class="relative hidden sm:block">
+                    <button id="settingsToggle" onclick="toggleSettingsMenu(event)" aria-label="화면 설정" aria-haspopup="true" aria-expanded="false" aria-controls="settingsMenu" title="화면 설정" class="w-9 h-9 rounded-2xl border border-toss-border dark:border-dark-border bg-white dark:bg-dark-surface hover:bg-gray-50 dark:hover:bg-dark-surfaceHover transition flex items-center justify-center shadow-sm">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>
+                    </button>
+                    <div id="settingsMenu" role="menu" class="hidden absolute right-0 top-full mt-2 w-64 rounded-2xl bg-white dark:bg-dark-surface border border-toss-border dark:border-dark-border shadow-xl p-1.5 text-sm">
+                        <button role="menuitem" onclick="cycleColorTheme()" class="w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl hover:bg-toss-bg dark:hover:bg-dark-surfaceHover transition text-left">
+                            <span class="flex items-center gap-2"><span aria-hidden="true">🎨</span><span class="font-semibold">컬러 프리셋</span></span>
+                            <span id="themeNameLabel" class="text-[11px] font-mono font-bold text-toss-blue">Rec.709</span>
+                        </button>
+                        <button role="menuitem" onclick="toggleCinemaScope()" class="w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl hover:bg-toss-bg dark:hover:bg-dark-surfaceHover transition text-left">
+                            <span class="flex items-center gap-2"><span aria-hidden="true">🎬</span><span class="font-semibold">시네마스코프 2.39:1</span></span>
+                            <span id="cinemaStateLabel" class="text-[11px] font-mono font-bold text-toss-textMuted dark:text-dark-textMuted">OFF</span>
+                        </button>
+                        <button role="menuitem" onclick="closeSettingsMenu(); toggleKeyboardHelp();" class="w-full hidden lg:flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl hover:bg-toss-bg dark:hover:bg-dark-surfaceHover transition text-left">
+                            <span class="flex items-center gap-2"><span aria-hidden="true">⌨️</span><span class="font-semibold">단축키 안내</span></span>
+                            <kbd class="px-1.5 py-0.5 rounded bg-gray-100 dark:bg-gray-800 border text-[11px] font-mono font-bold">?</kbd>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 모바일 전용 버튼 -->
+                <div class="sm:hidden flex items-center gap-1.5">
+                    <button onclick="saveAsPDF()" class="btn-pdf-export text-xs px-2.5 py-1.5 rounded-full bg-toss-blueLight dark:bg-blue-950/60 text-toss-blue font-bold border border-blue-200/50">PDF ⤓</button>
+                    <button onclick="openContactModal()" class="text-xs px-3 py-1.5 rounded-full bg-toss-blue text-white font-semibold shadow-sm">연락처</button>
+                    <button id="menuToggle" onclick="toggleMobileMenu()" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobileMenu" class="w-9 h-9 rounded-xl border border-toss-border dark:border-dark-border bg-white dark:bg-dark-surface flex items-center justify-center">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="mobileMenu" class="hidden sm:hidden border-t border-toss-border/60 dark:border-dark-border/60 bg-white dark:bg-dark-surface px-6 py-3">
+            <div class="flex flex-col text-sm font-semibold text-toss-textSecondary dark:text-dark-textSecondary">
+                <button data-spy="skills-section" onclick="mobileNav('skills-section')" class="text-left py-3 border-b border-toss-borderLight dark:border-dark-borderLight">핵심 기술</button>
+                <button data-spy="documentary-section" onclick="mobileNav('documentary-section')" class="text-left py-3 border-b border-toss-borderLight dark:border-dark-borderLight">KBS 다큐</button>
+                <button data-spy="youtube-section" onclick="mobileNav('youtube-section')" class="text-left py-3 border-b border-toss-borderLight dark:border-dark-borderLight">유튜브 제작</button>
+                <button data-spy="ecommerce-section" onclick="mobileNav('ecommerce-section')" class="text-left py-3 border-b border-toss-borderLight dark:border-dark-borderLight">라이브커머스</button>
+                <button data-spy="di-section" onclick="mobileNav('di-section')" class="text-left py-3 border-b border-toss-borderLight dark:border-dark-borderLight">DI 크레딧</button>
+                <button data-spy="experience" onclick="mobileNav('experience')" class="text-left py-3 border-b border-toss-borderLight dark:border-dark-borderLight">경력</button>
+                <button onclick="cycleColorTheme()" class="text-left py-3 border-b border-toss-borderLight dark:border-dark-borderLight flex items-center justify-between">
+                    <span>🎨 컬러 프리셋</span>
+                    <span id="themeNameLabelM" class="text-[11px] font-mono font-bold text-toss-blue">Rec.709</span>
+                </button>
+                <button onclick="toggleMobileMenu(false); saveAsPDF();" class="text-left py-3 text-toss-blue font-bold flex items-center justify-between">
+                    <span>포트폴리오 PDF 다운로드</span>
+                    <span>⤓</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 히어로 -->
+    <section id="hero" class="pt-36 pb-28 px-6 max-w-4xl mx-auto text-center space-y-6">
+        <div class="reveal-on-scroll flex flex-col items-center justify-center -mb-2">
+            <button id="recCamBtn" type="button" onclick="toggleRec()" aria-pressed="false" aria-label="카메라 REC 효과 켜기" title="눌러서 촬영 시작 (단축키: R)" class="filter drop-shadow-md hover:scale-110 active:scale-95 transition-transform rounded-lg">
+              <span class="pixel-cam-float block">
+                <svg width="56" height="42" viewBox="0 0 28 21" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <rect x="5" y="4" width="15" height="13" fill="#1E232D" />
+                    <rect x="6" y="5" width="13" height="11" fill="var(--brand-color)" />
+                    <rect x="7" y="6" width="11" height="9" fill="var(--brand-hover)" />
+                    <rect x="1" y="8" width="4" height="6" fill="#191F28" />
+                    <rect x="2" y="9" width="3" height="4" fill="#6B7684" />
+                    <rect x="4" y="9" width="1" height="4" fill="#B0B8C1" />
+                    <rect x="8" y="2" width="9" height="2" fill="#191F28" />
+                    <rect x="8" y="4" width="2" height="1" fill="#191F28" />
+                    <rect x="15" y="4" width="2" height="1" fill="#191F28" />
+                    <rect x="9" y="3" width="7" height="1" fill="#4E5968" />
+                    <rect x="19" y="3" width="4" height="3" fill="#1E232D" />
+                    <rect x="22" y="2" width="2" height="5" fill="#111317" />
+                    <rect x="23" y="3" width="1" height="3" fill="#4E5968" />
+                    <rect x="9" y="7" width="7" height="5" fill="#1E293B" />
+                    <rect x="10" y="8" width="5" height="3" fill="#60A5FA" />
+                    <rect x="11" y="9" width="3" height="1" fill="#FFFFFF" />
+                    <rect class="rec-dot-blink" x="6" y="6" width="2" height="2" fill="#EF4444" />
+                </svg>
+              </span>
+            </button>
+            <div class="w-7 h-1 bg-black/15 dark:bg-white/15 rounded-full blur-[0.5px] mt-1 scale-x-90" aria-hidden="true"></div>
+            <p id="recHint" class="mt-2.5 text-[11px] font-mono font-semibold tracking-wide text-toss-textMuted dark:text-dark-textMuted select-none" aria-live="polite">▶ REC 눌러 보기 (R)</p>
+        </div>
+
+        <div class="reveal-on-scroll inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-toss-blueLight dark:bg-blue-950/50 text-toss-blue text-xs sm:text-sm font-semibold border border-blue-200/50 dark:border-blue-800/40">
+            5년차 영상 PD · 올라운더 연출 및 기술 총괄
+        </div>
+        <h1 class="reveal-on-scroll text-4xl sm:text-6xl font-extrabold leading-tight tracking-tight">
+            기획부터 현장 연출,<br>정밀 후반까지 완성합니다.
+        </h1>
+        <p class="reveal-on-scroll text-toss-textSecondary dark:text-dark-textSecondary text-base sm:text-xl max-w-2xl mx-auto leading-relaxed">
+            KBS 다큐인사이트 7편 조연출(AD)과 470여 편의 지상파 디지털 색보정(DI) 어시스트,<br class="hidden sm:inline">
+            뉴미디어 1인 제작 파이프라인(기획·조명·촬영·오디오·편집)으로 검증된 결과물을 만듭니다.
+        </p>
+        <div class="reveal-on-scroll pt-3 flex flex-wrap justify-center gap-3">
+            <button onclick="scrollToSection('documentary-section')" class="px-6 py-3.5 rounded-2xl bg-toss-blue hover:bg-toss-blueHover text-white font-semibold shadow-md active:scale-95 transition">주요 프로젝트 보기</button>
+            <button onclick="openContactModal()" class="px-6 py-3.5 rounded-2xl bg-white dark:bg-dark-surface border border-toss-border dark:border-dark-border hover:bg-gray-50 dark:hover:bg-dark-surfaceHover font-semibold shadow-sm active:scale-95 transition">이력 및 연락처</button>
+            <button onclick="saveAsPDF()" class="btn-pdf-export px-6 py-3.5 rounded-2xl bg-toss-blueLight dark:bg-blue-950/60 text-toss-blue font-semibold border border-blue-200/50 dark:border-blue-800/40 hover:bg-toss-blue hover:text-white transition shadow-sm active:scale-95 flex items-center gap-1.5">
+                <span>PDF 저장</span>
+                <span>⤓</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- 숫자 지표 -->
+    <section id="metrics-section" class="max-w-5xl mx-auto px-6 pb-16 reveal-on-scroll" aria-label="주요 지표">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div class="card-interactive bg-white dark:bg-dark-surface p-6 rounded-3xl border border-toss-border/80 dark:border-dark-border shadow-sm text-center">
+                <p class="text-3xl sm:text-4xl font-extrabold text-toss-blue tabular-nums"><span class="count-up" data-to="5" data-suffix="년">5년</span> <span class="count-up" data-to="1" data-suffix="개월">1개월</span></p>
+                <p class="text-xs sm:text-sm text-toss-textSecondary dark:text-dark-textSecondary mt-1.5 font-medium">영상 제작 실무 경력</p>
+            </div>
+            <div class="card-interactive bg-white dark:bg-dark-surface p-6 rounded-3xl border border-toss-border/80 dark:border-dark-border shadow-sm text-center">
+                <p class="text-3xl sm:text-4xl font-extrabold text-toss-blue">이달의 PD상</p>
+                <p class="text-xs sm:text-sm text-toss-textSecondary dark:text-dark-textSecondary mt-1.5 font-medium">제308회 TV 시사다큐 수상작 조연출</p>
+            </div>
+            <div class="card-interactive bg-white dark:bg-dark-surface p-6 rounded-3xl border border-toss-border/80 dark:border-dark-border shadow-sm text-center">
+                <p class="text-3xl sm:text-4xl font-extrabold text-toss-blue tabular-nums"><span class="count-up" data-to="470" data-suffix="+ 편">470+ 편</span></p>
+                <p class="text-xs sm:text-sm text-toss-textSecondary dark:text-dark-textSecondary mt-1.5 font-medium">지상파 DI 어시스트 참여</p>
+            </div>
+            <div class="card-interactive bg-white dark:bg-dark-surface p-6 rounded-3xl border border-toss-border/80 dark:border-dark-border shadow-sm text-center">
+                <p class="text-2xl sm:text-3xl font-extrabold text-toss-blue">1인 총괄 제작</p>
+                <p class="text-xs sm:text-sm text-toss-textSecondary dark:text-dark-textSecondary mt-1.5 font-medium">기획부터 촬영·편집까지 올인원</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 핵심 후반 툴 숙련도 -->
+    <section id="skills-section" class="max-w-5xl mx-auto px-6 pb-20 reveal-on-scroll">
+        <div class="bg-white dark:bg-dark-surface p-7 sm:p-9 rounded-3xl border border-toss-border/80 dark:border-dark-border shadow-sm space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-toss-borderLight dark:border-dark-borderLight pb-4">
+                <div>
+                    <h3 class="text-lg sm:text-xl font-bold">전문 소프트웨어 실무 숙련도</h3>
+                    <p class="text-xs sm:text-sm text-toss-textSecondary dark:text-dark-textSecondary mt-0.5">상용 방송 납품 및 1인 제작 파이프라인에서 검증된 툴 활용 역량입니다.</p>
+                </div>
+                <span class="text-xs font-semibold px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-950/60 text-toss-blue border border-blue-200/50 dark:border-blue-800/40">NLE & DI 전문성</span>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-x-8 gap-y-6">
+                <div class="space-y-2">
+                    <div class="flex justify-between items-center text-sm">
+                        <span class="font-bold flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-purple-500"></span>Adobe Premiere Pro</span>
+                        <span class="font-extrabold text-toss-blue skill-label" data-target="90">0%</span>
+                    </div>
+                    <div class="w-full h-3 bg-gray-100 dark:bg-gray-800 rounded-full overflow-hidden">
+                        <div class="h-full bg-toss-blue rounded-full transition-all duration-1000 ease-out skill-bar" data-width="90%" style="width: 0%;"></div>
+                    </div>
+                    <p class="text-[11px] text-toss-textMuted dark:text-dark-textMuted">멀티캠 편집, 고용량 시퀀스 구성, 방송 컷편집 및 마스터링 총괄</p>
+                </div>
+                <div class="space-y-2">
+                    <div class="flex justify-between items-center text-sm">
+                        <span class="font-bold flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-orange-500"></span>DaVinci Resolve (DI)</span>
+                        <span class="font-extrabold text-toss-blue skill-label" data-target="80">0%</span>
+                    </div>
+                    <div class="w-full h-3 bg-gray-100 dark:bg-gray-800 rounded-full overflow-hidden">
+                        <div class="h-full bg-toss-blue rounded-full transition-all duration-1000 ease-out skill-bar" data-width="80%" style="width: 0%;"></div>
+                    </div>
+                    <p class="text-[11px] text-toss-textMuted dark:text-dark-textMuted">DI 어시스트 담당 범위: Conform, 멀티카메라 색역 통일, 1차 밸런스, 지상파 규격(Legal Range) 마스터링</p>
+                </div>
+                <div class="space-y-2">
+                    <div class="flex justify-between items-center text-sm">
+                        <span class="font-bold flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span>Adobe Photoshop</span>
+                        <span class="font-extrabold text-toss-blue skill-label" data-target="70">0%</span>
+                    </div>
+                    <div class="w-full h-3 bg-gray-100 dark:bg-gray-800 rounded-full overflow-hidden">
+                        <div class="h-full bg-toss-blue rounded-full transition-all duration-1000 ease-out skill-bar" data-width="70%" style="width: 0%;"></div>
+                    </div>
+                    <p class="text-[11px] text-toss-textMuted dark:text-dark-textMuted">고클릭률 유튜브 썸네일 디자인, 프로모션 상세페이지 그래픽 제작</p>
+                </div>
+                <div class="space-y-2">
+                    <div class="flex justify-between items-center text-sm">
+                        <span class="font-bold flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-indigo-500"></span>Adobe After Effects</span>
+                        <span class="font-extrabold text-toss-blue skill-label" data-target="60">0%</span>
+                    </div>
+                    <div class="w-full h-3 bg-gray-100 dark:bg-gray-800 rounded-full overflow-hidden">
+                        <div class="h-full bg-toss-blue rounded-full transition-all duration-1000 ease-out skill-bar" data-width="60%" style="width: 0%;"></div>
+                    </div>
+                    <p class="text-[11px] text-toss-textMuted dark:text-dark-textMuted">정보 전달용 인포그래픽 2D 모션, 타이틀 애니메이션, 키잉 합성</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 1. KBS 다큐 조연출 섹션 -->
+    <section id="documentary-section" class="py-20 px-6 max-w-5xl mx-auto space-y-10 reveal-on-scroll">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-toss-border dark:border-dark-border pb-6">
+            <div class="space-y-3">
+                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 text-xs font-semibold border border-emerald-200/50 dark:border-emerald-800/40">
+                    🏆 제308회 이달의 PD상 수상작 포함 조연출 7편 완결
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">KBS 다큐인사이트 조연출(AD) 참여작</h2>
+                <p class="text-toss-textSecondary dark:text-dark-textSecondary text-sm sm:text-base leading-relaxed max-w-2xl">
+                    자연다큐제작팀 조연출로 참여하여 현장 취재 코디네이션, DIT 데이터 관리, 가편집 및 후반 종편·DI 연계까지 전 과정을 조율한 <strong>총 7편의 다큐인사이트 시리즈</strong>입니다.
+                </p>
+            </div>
+            <span id="docuCounter" class="text-sm font-extrabold text-toss-blue bg-toss-blueLight dark:bg-blue-950/60 px-3 py-1 rounded-full whitespace-nowrap" aria-live="polite">1 / 7</span>
+        </div>
+
+        <div class="relative group">
+            <button onclick="prevDocuSlide()" aria-label="이전 다큐 보기" class="absolute -left-4 sm:-left-6 top-1/2 -translate-y-1/2 z-20 w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white/95 dark:bg-dark-surface/95 hover:bg-white text-toss-textPrimary dark:text-dark-textPrimary border border-toss-border dark:border-dark-border shadow-lg flex items-center justify-center transition hover:scale-105 active:scale-95">
+                <svg class="w-6 h-6 stroke-[2.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+            </button>
+            <button onclick="nextDocuSlide()" aria-label="다음 다큐 보기" class="absolute -right-4 sm:-right-6 top-1/2 -translate-y-1/2 z-20 w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white/95 dark:bg-dark-surface/95 hover:bg-white text-toss-textPrimary dark:text-dark-textPrimary border border-toss-border dark:border-dark-border shadow-lg flex items-center justify-center transition hover:scale-105 active:scale-95">
+                <svg class="w-6 h-6 stroke-[2.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </button>
+            <div id="docuViewport" class="overflow-hidden rounded-3xl">
+                <div id="docuTrack" class="flex gap-6 transition-transform duration-500 ease-out"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. 유튜브 섹션 -->
+    <section id="youtube-section" class="py-24 px-6 max-w-5xl mx-auto space-y-10 reveal-on-scroll">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-toss-border dark:border-dark-border pb-6">
+            <div class="space-y-3">
+                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-950/60 text-toss-blue text-xs font-semibold border border-blue-200/50 dark:border-blue-800/40">
+                    ⚡ 1인 올라운더 제작 : 기획 · 조명 · 촬영 · 오디오 · 편집 · 채널관리 100% 단독 수행
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">유튜브 오리지널 콘텐츠</h2>
+                <p class="text-toss-textSecondary dark:text-dark-textSecondary text-sm sm:text-base leading-relaxed">
+                    메이저골프TV 재직 시 기획부터 촬영, 컷편집, 인포그래픽 자막까지 1인 총괄로 완성한 골프 드릴 & 분석 레슨 시리즈입니다. (단축키 J/L 탐색 가능)
+                </p>
+            </div>
+        </div>
+
+        <div class="relative group">
+            <button onclick="prevYtPage()" aria-label="이전 영상 보기" class="absolute -left-4 sm:-left-6 top-1/2 -translate-y-1/2 z-20 w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white/95 dark:bg-dark-surface/95 hover:bg-white text-toss-textPrimary dark:text-dark-textPrimary border border-toss-border dark:border-dark-border shadow-lg flex items-center justify-center transition hover:scale-105 active:scale-95">
+                <svg class="w-6 h-6 stroke-[2.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+            </button>
+            <button onclick="nextYtPage()" aria-label="다음 영상 보기" class="absolute -right-4 sm:-right-6 top-1/2 -translate-y-1/2 z-20 w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white/95 dark:bg-dark-surface/95 hover:bg-white text-toss-textPrimary dark:text-dark-textPrimary border border-toss-border dark:border-dark-border shadow-lg flex items-center justify-center transition hover:scale-105 active:scale-95">
+                <svg class="w-6 h-6 stroke-[2.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </button>
+
+            <div id="ytViewport" class="overflow-hidden rounded-3xl w-full">
+                <div id="ytPageTrack" class="flex transition-transform duration-500 ease-out"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. 라이브커머스 -->
+    <section id="ecommerce-section" class="py-24 px-6 max-w-5xl mx-auto space-y-12 reveal-on-scroll">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-toss-border dark:border-dark-border pb-6">
+            <div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">라이브커머스 & 상세페이지</h2>
+                <p class="text-toss-textSecondary dark:text-dark-textSecondary text-sm mt-1">모바일 세로형 송출 환경에 맞춘 멀티캠 스위칭 연출과 구매 전환 상세페이지를 제작했습니다.</p>
+            </div>
+            <div class="flex items-center gap-2">
+                <span id="liveCounter" class="md:hidden text-xs font-bold px-2.5 py-1 rounded-full bg-blue-50 dark:bg-blue-950/60 text-toss-blue">1 / 3</span>
+                <span class="text-xs font-semibold px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 border border-emerald-200/50 dark:border-emerald-800/40">
+                    모바일 세로형 9:16 최적화
+                </span>
+            </div>
+        </div>
+
+        <div class="relative group">
+            <button onclick="prevLiveSlide()" aria-label="이전 라이브커머스 보기" class="md:hidden absolute -left-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white/95 dark:bg-dark-surface/95 text-toss-textPrimary dark:text-dark-textPrimary border border-toss-border dark:border-dark-border shadow-lg flex items-center justify-center transition active:scale-95">
+                <svg class="w-5 h-5 stroke-[2.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+            </button>
+            <button onclick="nextLiveSlide()" aria-label="다음 라이브커머스 보기" class="md:hidden absolute -right-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white/95 dark:bg-dark-surface/95 text-toss-textPrimary dark:text-dark-textPrimary border border-toss-border dark:border-dark-border shadow-lg flex items-center justify-center transition active:scale-95">
+                <svg class="w-5 h-5 stroke-[2.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </button>
+
+            <div id="liveViewport" class="overflow-hidden rounded-3xl w-full">
+                <div id="liveTrack" class="flex md:grid md:grid-cols-3 gap-6 transition-transform duration-500 ease-out">
+                    
+                    <!-- 방송 01 -->
+                    <div class="w-full flex-shrink-0 md:w-auto card-interactive bg-white dark:bg-dark-surface rounded-3xl border border-toss-border/80 dark:border-dark-border shadow-sm overflow-hidden flex flex-col justify-between">
+                        <div>
+                            <div class="w-full aspect-[9/16] bg-gray-100 dark:bg-gray-800 relative overflow-hidden group">
+                                <img src="images/live1.jpg" alt="네이버 쇼핑라이브 기획전 1 방송 화면" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/30 pointer-events-none"></div>
+                                <span class="absolute top-3.5 left-3.5 px-2.5 py-1 rounded-full bg-black/60 text-white text-[11px] font-bold">방송 01</span>
+                                <span class="absolute top-3.5 right-3.5 px-2.5 py-1 rounded-full bg-emerald-600/90 text-white text-[11px] font-bold">시청 3.2만</span>
+                            </div>
+                            <div class="p-5 space-y-1.5">
+                                <h4 class="text-base font-bold">네이버 쇼핑라이브 기획전 #1</h4>
+                                <p class="text-xs text-toss-textSecondary dark:text-dark-textSecondary leading-relaxed">기획전 상세페이지 직접 디자인. 조명과 멀티캠 스위칭 총괄로 매출 전환 극대화.</p>
+                            </div>
+                        </div>
+                        <div class="p-5 pt-0 flex gap-2">
+                            <a href="https://view.shoppinglive.naver.com/replays/134134?channelId=8662" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 rounded-xl bg-toss-blue hover:bg-toss-blueHover text-white text-xs font-semibold text-center transition">다시보기 ↗</a>
+                            <a href="https://shoppinglive.naver.com/livebridge/134134" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 rounded-xl bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-xs font-semibold text-center transition">상세페이지 ↗</a>
+                        </div>
+                    </div>
+
+                    <!-- 방송 02 -->
+                    <div class="w-full flex-shrink-0 md:w-auto card-interactive bg-white dark:bg-dark-surface rounded-3xl border border-toss-border/80 dark:border-dark-border shadow-sm overflow-hidden flex flex-col justify-between">
+                        <div>
+                            <div class="w-full aspect-[9/16] bg-gray-100 dark:bg-gray-800 relative overflow-hidden group">
+                                <img src="images/live2.jpg" alt="네이버 쇼핑라이브 기획전 2 방송 화면" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/30 pointer-events-none"></div>
+                                <span class="absolute top-3.5 left-3.5 px-2.5 py-1 rounded-full bg-black/60 text-white text-[11px] font-bold">방송 02</span>
+                                <span class="absolute top-3.5 right-3.5 px-2.5 py-1 rounded-full bg-emerald-600/90 text-white text-[11px] font-bold">시청 2.1만</span>
+                            </div>
+                            <div class="p-5 space-y-1.5">
+                                <h4 class="text-base font-bold">네이버 쇼핑라이브 기획전 #2</h4>
+                                <p class="text-xs text-toss-textSecondary dark:text-dark-textSecondary leading-relaxed">제품 특성에 맞춘 시연 위주 스튜디오 촬영. 브릿지 페이지 제작과 채팅 유도.</p>
+                            </div>
+                        </div>
+                        <div class="p-5 pt-0 flex gap-2">
+                            <a href="https://view.shoppinglive.naver.com/replays/110254?channelId=8662" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 rounded-xl bg-toss-blue hover:bg-toss-blueHover text-white text-xs font-semibold text-center transition">다시보기 ↗</a>
+                            <a href="https://shoppinglive.naver.com/livebridge/110254" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 rounded-xl bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-xs font-semibold text-center transition">상세페이지 ↗</a>
+                        </div>
+                    </div>
+
+                    <!-- 방송 03 -->
+                    <div class="w-full flex-shrink-0 md:w-auto card-interactive bg-white dark:bg-dark-surface rounded-3xl border border-toss-border/80 dark:border-dark-border shadow-sm overflow-hidden flex flex-col justify-between">
+                        <div>
+                            <div class="w-full aspect-[9/16] bg-gray-100 dark:bg-gray-800 relative overflow-hidden group">
+                                <img src="images/live3.jpg" alt="네이버 쇼핑라이브 기획전 3 방송 화면" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/30 pointer-events-none"></div>
+                                <span class="absolute top-3.5 left-3.5 px-2.5 py-1 rounded-full bg-black/60 text-white text-[11px] font-bold">방송 03</span>
+                                <span class="absolute top-3.5 right-3.5 px-2.5 py-1 rounded-full bg-emerald-600/90 text-white text-[11px] font-bold">시청 1.8만</span>
+                            </div>
+                            <div class="p-5 space-y-1.5">
+                                <h4 class="text-base font-bold">네이버 쇼핑라이브 기획전 #3</h4>
+                                <p class="text-xs text-toss-textSecondary dark:text-dark-textSecondary leading-relaxed">상품 강점을 직관적으로 전달하는 그래픽 템플릿과 세트 조명 설계.</p>
+                            </div>
+                        </div>
+                        <div class="p-5 pt-0 flex gap-2">
+                            <a href="https://view.shoppinglive.naver.com/replays/156920?channelId=8662" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 rounded-xl bg-toss-blue hover:bg-toss-blueHover text-white text-xs font-semibold text-center transition">다시보기 ↗</a>
+                            <a href="https://shoppinglive.naver.com/livebridge/156920" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 rounded-xl bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-xs font-semibold text-center transition">상세페이지 ↗</a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. 색보정 크레딧 -->
+    <section id="di-section" class="py-24 px-6 max-w-5xl mx-auto space-y-12">
+        <div class="space-y-3 text-center max-w-2xl mx-auto reveal-on-scroll">
+            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">DI 어시스트 & 방송 송출 크레딧</h2>
+            <p class="text-toss-textSecondary dark:text-dark-textSecondary text-sm sm:text-base leading-relaxed">
+                실제 방송에 공식 표기된 온에어 크레딧 캡처본입니다.
+            </p>
+        </div>
+
+        <div id="creditGrid" class="grid grid-cols-2 md:grid-cols-4 gap-4"></div>
+
+        <div class="flex justify-center items-center gap-3 pt-2">
+            <button id="btnLoadMore" onclick="loadMoreCredits()" class="px-7 py-3.5 rounded-2xl bg-white dark:bg-dark-surface border border-toss-border dark:border-dark-border hover:bg-gray-50 dark:hover:bg-dark-surfaceHover font-bold text-sm text-toss-blue transition shadow-sm flex items-center gap-2 active:scale-95">
+                <span>더보기</span>
+                <span id="creditCounterBadge" class="text-xs px-2 py-0.5 rounded-full bg-blue-50 dark:bg-blue-950/60 text-toss-blue font-semibold">8 / 8</span>
+                <svg class="w-4 h-4 stroke-[2.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <button id="btnCollapse" onclick="collapseCredits()" class="hidden px-6 py-3.5 rounded-2xl bg-gray-100 dark:bg-dark-surface border border-toss-border dark:border-dark-border hover:bg-gray-200 dark:hover:bg-dark-surfaceHover font-bold text-sm text-toss-textSecondary dark:text-dark-textSecondary transition shadow-sm flex items-center gap-2 active:scale-95">
+                <span>접기</span>
+                <svg class="w-4 h-4 stroke-[2.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg>
+            </button>
+        </div>
+
+        <!-- DI 업무 범위 3단계 -->
+        <div class="card-interactive bg-white dark:bg-dark-surface rounded-3xl border border-toss-border/80 dark:border-dark-border shadow-sm p-8 space-y-6 reveal-on-scroll">
+            <h3 class="text-lg font-bold border-b border-toss-borderLight dark:border-dark-borderLight pb-4">DI 어시스트 담당 업무 파이프라인 (DaVinci Resolve)</h3>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="space-y-1.5">
+                    <div class="w-7 h-7 rounded-lg bg-toss-blueLight dark:bg-blue-950/60 text-toss-blue font-bold text-xs flex items-center justify-center">1</div>
+                    <h4 class="text-sm font-bold">타임라인 이관 및 오류 보정</h4>
+                    <p class="text-xs text-toss-textSecondary dark:text-dark-textSecondary leading-relaxed">NLE 시퀀스를 DaVinci Resolve로 이관하고 누락 컷, 타임코드, 프레임레이트를 점검하며 Conform 작업 수행.</p>
+                </div>
+                <div class="space-y-1.5">
+                    <div class="w-7 h-7 rounded-lg bg-toss-blueLight dark:bg-blue-950/60 text-toss-blue font-bold text-xs flex items-center justify-center">2</div>
+                    <h4 class="text-sm font-bold">카메라 색역 일치 및 1차 밸런스</h4>
+                    <p class="text-xs text-toss-textSecondary dark:text-dark-textSecondary leading-relaxed">다기종 Log/RAW 색역을 표준 Color Space로 통일하고 샷 간 화이트밸런스·노출을 맞추는 1차 밸런스 작업 담당.</p>
+                </div>
+                <div class="space-y-1.5">
+                    <div class="w-7 h-7 rounded-lg bg-toss-blueLight dark:bg-blue-950/60 text-toss-blue font-bold text-xs flex items-center justify-center">3</div>
+                    <h4 class="text-sm font-bold">방송 규격 확인 및 마스터링</h4>
+                    <p class="text-xs text-toss-textSecondary dark:text-dark-textSecondary leading-relaxed">지상파 리걸 레인지(Legal Range 64-940) 기준 확인, ProRes / DNxHR 마스터본 렌더링 및 납품 지원.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. 경력 -->
+    <section id="experience" class="py-24 px-6 max-w-4xl mx-auto space-y-12 reveal-on-scroll">
+        <div class="space-y-2 text-center">
+            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">주요 실무 경력</h2>
+            <p class="text-toss-textSecondary dark:text-dark-textSecondary text-sm">영상 제작 5년 1개월간 현장 연출과 정밀 후반, 방송 실무진 교육을 아우른 이력입니다.</p>
+        </div>
+
+        <div class="space-y-4">
+            <div class="card-interactive bg-white dark:bg-dark-surface p-6 sm:p-7 rounded-3xl border border-toss-border/80 dark:border-dark-border shadow-sm space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-1">
+                    <div>
+                        <span class="text-[11px] font-bold text-toss-blue uppercase">대외 교육 멘토링</span>
+                        <h3 class="text-base sm:text-lg font-bold">지역방송 AI 방송콘텐츠 제작 교육 · 실무 보조강사</h3>
+                    </div>
+                    <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-50 dark:bg-blue-950/60 text-toss-blue">2025 ~ 2026</span>
+                </div>
+                <p class="text-xs sm:text-sm text-toss-textSecondary dark:text-dark-textSecondary leading-relaxed pt-1">
+                    • 지역 지상파 및 케이블 방송사 실무진 대상 생성형 AI 영상 제작 1:1 실습 멘토링 및 실무 워크플로우 전수.
+                </p>
+            </div>
+            <div class="card-interactive bg-white dark:bg-dark-surface p-6 sm:p-7 rounded-3xl border border-toss-border/80 dark:border-dark-border shadow-sm space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-1">
+                    <h3 class="text-base sm:text-lg font-bold">한국방송공사(KBS) · 자연다큐제작팀 조연출 (AD)</h3>
+                    <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-gray-100 dark:bg-gray-800 text-toss-textSecondary dark:text-dark-textSecondary">2025.08 ~ 2025.12</span>
+                </div>
+                <p class="text-xs sm:text-sm text-toss-textSecondary dark:text-dark-textSecondary leading-relaxed pt-1">
+                    • 다큐인사이트 [기후위기인간], [한글특집], [생존자들] 등 총 7편 조연출 수행 (제308회 이달의 PD상 수상 기여 및 DIT 총괄).
+                </p>
+            </div>
+            <div class="card-interactive bg-white dark:bg-dark-surface p-6 sm:p-7 rounded-3xl border border-toss-border/80 dark:border-dark-border shadow-sm space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-1">
+                    <h3 class="text-base sm:text-lg font-bold">한국방송공사(KBS) · 후반제작부 디지털 색보정(DI) 어시스턴트</h3>
+                    <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-gray-100 dark:bg-gray-800 text-toss-textSecondary dark:text-dark-textSecondary">2022.09 ~ 2024.10 (2년 2개월)</span>
+                </div>
+                <p class="text-xs sm:text-sm text-toss-textSecondary dark:text-dark-textSecondary leading-relaxed pt-1">
+                    • 대기획, 다큐, 예능, 시사교양 등 470여 편 방송 후반에 DI 어시스턴트로 참여. DaVinci Resolve 기반 Conform, 색역 표준화, 1차 밸런스 및 마스터링 지원.
+                </p>
+            </div>
+            <div class="card-interactive bg-white dark:bg-dark-surface p-6 sm:p-7 rounded-3xl border border-toss-border/80 dark:border-dark-border shadow-sm space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-1">
+                    <h3 class="text-base sm:text-lg font-bold">메이저월드(주) · 신사업본부 영상디자인 매니저 (PD)</h3>
+                    <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-gray-100 dark:bg-gray-800 text-toss-textSecondary dark:text-dark-textSecondary">2019.05 ~ 2021.10 (2년 6개월)</span>
+                </div>
+                <p class="text-xs sm:text-sm text-toss-textSecondary dark:text-dark-textSecondary leading-relaxed pt-1">
+                    • 뉴미디어 채널 기획, 조명, 촬영, 오디오, 편집 1인 총괄 오리지널 시리즈 제작 및 라이브커머스 연출.
+                </p>
+            </div>
+            <div class="card-interactive bg-white dark:bg-dark-surface p-6 sm:p-7 rounded-3xl border border-toss-border/80 dark:border-dark-border shadow-sm space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-1">
+                    <h3 class="text-base sm:text-lg font-bold">삼화페인트공업 · 컬러응용팀 연구원</h3>
+                    <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-gray-100 dark:bg-gray-800 text-toss-textSecondary dark:text-dark-textSecondary">2016.03 ~ 2017.03 (1년 1개월)</span>
+                </div>
+                <p class="text-xs sm:text-sm text-toss-textSecondary dark:text-dark-textSecondary leading-relaxed pt-1">
+                    • 색채 전공 지식을 기반으로 한 정밀 컬러 조색 및 데이터 분석.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 푸터 -->
+    <footer class="py-12 border-t border-toss-border dark:border-dark-border text-center text-xs text-toss-textMuted dark:text-dark-textMuted">
+        © 2026 박상욱 (Park Sang-wook). All Rights Reserved.
+    </footer>
+
+    <!-- 전역 토스트 (화면 하단 공통 알림창) -->
+    <div id="globalToast" class="fixed left-1/2 -translate-x-1/2 bottom-24 z-[9996] hidden px-4 py-2 rounded-full bg-gray-900/90 text-white text-xs font-semibold shadow-lg backdrop-blur-sm pointer-events-none whitespace-nowrap" role="status" aria-live="polite"></div>
+
+    <!-- REC 효과 오버레이 (히어로 카메라 클릭 또는 R 키) -->
+    <div id="recFlash" class="fixed inset-0 z-[9989] bg-white pointer-events-none" style="opacity: 0;" aria-hidden="true"></div>
+    <div id="recOverlay" class="fixed inset-0 z-[9990] pointer-events-none opacity-0 transition-opacity duration-300" aria-hidden="true">
+        <div class="absolute top-4 left-4 w-9 h-9 border-t-[3px] border-l-[3px] border-white" style="filter: drop-shadow(0 0 2px rgba(0,0,0,.55));"></div>
+        <div class="absolute top-4 right-4 w-9 h-9 border-t-[3px] border-r-[3px] border-white" style="filter: drop-shadow(0 0 2px rgba(0,0,0,.55));"></div>
+        <div class="absolute bottom-4 left-4 w-9 h-9 border-b-[3px] border-l-[3px] border-white" style="filter: drop-shadow(0 0 2px rgba(0,0,0,.55));"></div>
+        <div class="absolute bottom-4 right-4 w-9 h-9 border-b-[3px] border-r-[3px] border-white" style="filter: drop-shadow(0 0 2px rgba(0,0,0,.55));"></div>
+        <div class="absolute top-8 left-8 flex items-center gap-2 px-2.5 py-1 rounded-md bg-black/65 text-white font-mono text-xs sm:text-sm font-semibold backdrop-blur-sm">
+            <span class="w-2.5 h-2.5 rounded-full bg-red-500 rec-dot-blink"></span>
+            <span>REC</span>
+            <span id="recTimecode" class="tabular-nums">00:00:00:00</span>
+        </div>
+        <div class="absolute top-8 right-8 hidden sm:block px-2.5 py-1 rounded-md bg-black/65 text-white font-mono text-xs font-semibold backdrop-blur-sm">4K · 24p · Rec.709</div>
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 px-2.5 py-1 rounded-md bg-black/55 text-white/90 font-mono text-[11px] backdrop-blur-sm whitespace-nowrap">R 키 또는 ESC로 종료 · 6초 후 자동 종료</div>
+    </div>
+
+    <!-- NLE 편집 단축키 플로팅 뱃지 -->
+    <div id="nleBadge" class="fixed bottom-6 left-6 z-40 hidden lg:flex items-center gap-2 bg-white/90 dark:bg-dark-surface/90 backdrop-blur-md px-3.5 py-2 rounded-2xl border border-toss-border dark:border-dark-border shadow-lg text-xs font-mono">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+        <span class="text-toss-textSecondary dark:text-dark-textSecondary">NLE Hotkeys</span>
+        <button onclick="toggleKeyboardHelp()" class="px-1.5 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-toss-blue font-bold hover:bg-gray-200">?</button>
+    </div>
+
+    <!-- 단축키 도움말 모달 -->
+    <div id="keyboardHelpModal" role="dialog" aria-modal="true" aria-label="단축키 안내" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-sm flex items-center justify-center p-4" onclick="handleBackdropClick(event, 'keyboardHelpModal')">
+        <div class="bg-white dark:bg-dark-surface rounded-3xl max-w-sm w-full p-6 space-y-4 shadow-2xl border border-toss-border dark:border-dark-border" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between border-b border-toss-borderLight dark:border-dark-borderLight pb-3">
+                <h4 class="font-bold text-base flex items-center gap-1.5">🎬 NLE 단축키 가이드</h4>
+                <button onclick="toggleKeyboardHelp()" class="text-sm font-bold text-toss-textMuted hover:text-toss-textPrimary">✕</button>
+            </div>
+            <div class="space-y-2.5 text-xs font-mono">
+                <div class="flex justify-between items-center py-1"><span><kbd class="px-2 py-1 rounded bg-gray-100 dark:bg-gray-800 border font-bold">J</kbd> / <kbd class="px-2 py-1 rounded bg-gray-100 dark:bg-gray-800 border font-bold">L</kbd></span><span class="font-sans text-toss-textSecondary dark:text-dark-textSecondary">유튜브/다큐 이전·다음 탐색</span></div>
+                <div class="flex justify-between items-center py-1"><span><kbd class="px-2 py-1 rounded bg-gray-100 dark:bg-gray-800 border font-bold">R</kbd></span><span class="font-sans text-toss-textSecondary dark:text-dark-textSecondary">카메라 REC 효과 On/Off</span></div>
+                <div class="flex justify-between items-center py-1"><span><kbd class="px-2 py-1 rounded bg-gray-100 dark:bg-gray-800 border font-bold">C</kbd></span><span class="font-sans text-toss-textSecondary dark:text-dark-textSecondary">2.39:1 시네마스코프 모드</span></div>
+                <div class="flex justify-between items-center py-1"><span><kbd class="px-2 py-1 rounded bg-gray-100 dark:bg-gray-800 border font-bold">D</kbd></span><span class="font-sans text-toss-textSecondary dark:text-dark-textSecondary">다크 / 라이트 모드 전환</span></div>
+                <div class="flex justify-between items-center py-1"><span><kbd class="px-2 py-1 rounded bg-gray-100 dark:bg-gray-800 border font-bold">P</kbd></span><span class="font-sans text-toss-textSecondary dark:text-dark-textSecondary">포트폴리오 PDF 다운로드</span></div>
+                <div class="flex justify-between items-center py-1"><span><kbd class="px-2 py-1 rounded bg-gray-100 dark:bg-gray-800 border font-bold">?</kbd></span><span class="font-sans text-toss-textSecondary dark:text-dark-textSecondary">단축키 안내 창 켜기/끄기</span></div>
+            </div>
+            <button onclick="toggleKeyboardHelp()" class="w-full py-2.5 rounded-xl bg-toss-blue text-white text-xs font-semibold">확인</button>
+        </div>
+    </div>
+
+    <!-- Top 버튼 -->
+    <button id="btnScrollTop" onclick="scrollToTop()" aria-label="맨 위로 이동" class="fixed bottom-6 right-6 z-40 w-12 h-12 rounded-full bg-white dark:bg-dark-surface text-toss-textPrimary dark:text-dark-textPrimary border border-toss-border dark:border-dark-border shadow-xl hover:shadow-2xl flex items-center justify-center transition-all duration-300 opacity-0 pointer-events-none translate-y-3 hover:scale-105 active:scale-95" title="맨 위로 이동">
+        <svg class="w-5 h-5 stroke-[2.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg>
+    </button>
+
+    <!-- 라이트박스 모달 -->
+    <div id="lightboxModal" role="dialog" aria-modal="true" aria-label="크레딧 확대 보기" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-md flex items-center justify-center p-4" onclick="handleBackdropClick(event, 'lightboxModal')">
+        <button onclick="prevLightboxSlide(event)" aria-label="이전 크레딧" class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-50 w-12 h-12 rounded-full bg-black/60 hover:bg-black/90 text-white border border-white/20 flex items-center justify-center transition hover:scale-105 active:scale-95 shadow-xl">
+            <svg class="w-6 h-6 stroke-[2.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+        </button>
+        <button onclick="nextLightboxSlide(event)" aria-label="다음 크레딧" class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-50 w-12 h-12 rounded-full bg-black/60 hover:bg-black/90 text-white border border-white/20 flex items-center justify-center transition hover:scale-105 active:scale-95 shadow-xl">
+            <svg class="w-6 h-6 stroke-[2.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        </button>
+
+        <div id="lightboxInner" class="max-w-4xl w-full space-y-3 relative" onclick="event.stopPropagation()">
+            <button id="lightboxClose" onclick="closeLightbox()" class="absolute -top-10 right-0 text-white hover:text-gray-300 text-sm font-semibold p-1">✕ 닫기</button>
+            <div class="flex items-center justify-between px-2">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-600 text-white text-xs font-bold shadow-lg">
+                    <span>⚡ DI 어시스트 [박상욱]</span>
+                </span>
+                <span id="lightboxIndexBadge" class="text-xs text-gray-300 bg-white/10 px-2.5 py-1 rounded-full font-mono">1 / 1</span>
+            </div>
+            <div class="bg-black rounded-2xl overflow-hidden shadow-2xl flex items-center justify-center min-h-[200px] max-h-[75vh] border border-white/10 relative">
+                <div id="lightboxSpinner" class="absolute inset-0 flex items-center justify-center"><div class="spinner"></div></div>
+                <img id="lightboxImg" src="" alt="크레딧 확대보기" class="max-h-[75vh] w-auto object-contain transition-opacity duration-200 opacity-0">
+            </div>
+            <div class="bg-white/10 backdrop-blur-md p-3 rounded-xl border border-white/10 text-center">
+                <p id="lightboxCaption" class="text-sm font-bold text-white"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 연락처 모달 -->
+    <div id="contactModal" role="dialog" aria-modal="true" aria-labelledby="contactTitle" class="fixed inset-0 z-50 hidden bg-black/40 backdrop-blur-sm flex items-center justify-center p-4" onclick="handleBackdropClick(event, 'contactModal')">
+        <div class="bg-white dark:bg-dark-surface rounded-3xl max-w-md w-full p-7 space-y-6 relative shadow-xl border border-toss-border dark:border-dark-border" onclick="event.stopPropagation()">
+            <button id="contactClose" onclick="closeContactModal()" aria-label="닫기" class="absolute top-6 right-6 text-toss-textMuted hover:text-toss-textPrimary dark:hover:text-white text-lg font-bold">✕</button>
+            <div>
+                <span class="text-xs font-bold text-toss-blue">Profile & Contact</span>
+                <h3 id="contactTitle" class="text-2xl font-extrabold">박상욱</h3>
+                <p class="text-xs text-toss-textSecondary dark:text-dark-textSecondary mt-1">기획부터 촬영, 정밀 DI 색보정까지 총괄하는 영상 PD</p>
+            </div>
+            <div class="space-y-2.5 bg-toss-bg dark:bg-dark-bg p-4 rounded-2xl text-xs sm:text-sm">
+                <div class="flex justify-between items-center py-1.5 border-b border-toss-borderLight dark:border-dark-borderLight">
+                    <span class="text-toss-textSecondary dark:text-dark-textSecondary">전화번호</span>
+                    <div class="flex items-center gap-2">
+                        <a id="phoneText" href="tel:01075596086" class="font-semibold hover:text-toss-blue">010-7559-6086</a>
+                        <button onclick="copyToClipboard('phoneText', '전화번호가')" class="text-xs px-2.5 py-1 bg-toss-blue hover:bg-toss-blueHover text-white rounded-lg font-medium transition">복사</button>
+                    </div>
+                </div>
+                <div class="flex justify-between items-center py-1.5 border-b border-toss-borderLight dark:border-dark-borderLight">
+                    <span class="text-toss-textSecondary dark:text-dark-textSecondary">이메일</span>
+                    <div class="flex items-center gap-2">
+                        <a id="emailText" href="mailto:tkddnr0258@naver.com" class="font-semibold hover:text-toss-blue">tkddnr0258@naver.com</a>
+                        <button onclick="copyToClipboard('emailText', '이메일 주소가')" class="text-xs px-2.5 py-1 bg-toss-blue hover:bg-toss-blueHover text-white rounded-lg font-medium transition">복사</button>
+                    </div>
+                </div>
+                <div class="flex justify-between items-center py-1.5 border-b border-toss-borderLight dark:border-dark-borderLight">
+                    <span class="text-toss-textSecondary dark:text-dark-textSecondary">거주지</span>
+                    <span class="font-medium">서울 동작구</span>
+                </div>
+                <div class="flex justify-between items-start gap-4 py-1.5">
+                    <span class="text-toss-textSecondary dark:text-dark-textSecondary whitespace-nowrap">경력</span>
+                    <span class="font-semibold text-right">영상 5년 1개월<br><span class="text-[11px] font-medium text-toss-textMuted dark:text-dark-textMuted">KBS DI/AD · 메이저월드 · AI 교육 (총 경력 6년 2개월)</span></span>
+                </div>
+            </div>
+            <div id="copyToast" class="hidden text-center text-xs font-semibold py-0.5" role="status" aria-live="polite"></div>
+            <button onclick="closeContactModal()" class="w-full py-3.5 rounded-2xl bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-sm font-semibold transition">닫기</button>
+        </div>
+    </div>
+
+    <!-- 스크립트 -->
+    <script>
+        // ===== 공통 유틸 =====
+        if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+        window.scrollTo(0, 0);
+
+        const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+        const smooth = () => (prefersReduced.matches ? 'auto' : 'smooth');
+
+        function scrollToTop() { window.scrollTo({ top: 0, behavior: smooth() }); }
+        function scrollToSection(id) { const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: smooth() }); }
+
+        let scrollLockCount = 0;
+        function lockScroll() { if (scrollLockCount++ === 0) document.body.style.overflow = 'hidden'; }
+        function unlockScroll() { if (scrollLockCount > 0 && --scrollLockCount === 0) document.body.style.overflow = ''; }
+
+        function addSwipe(el, onLeft, onRight) {
+            if (!el) return;
+            let sx = 0, sy = 0, st = 0;
+            el.addEventListener('touchstart', (e) => {
+                const p = e.touches[0]; sx = p.clientX; sy = p.clientY; st = Date.now();
+            }, { passive: true });
+            el.addEventListener('touchend', (e) => {
+                const p = e.changedTouches[0];
+                const dx = p.clientX - sx, dy = p.clientY - sy;
+                if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5 && Date.now() - st < 800) {
+                    if (dx < 0) onLeft(); else onRight();
+                }
+            }, { passive: true });
+        }
+
+        // ===== PDF 다운로드 (인쇄 호출) =====
+        function saveAsPDF() {
+            stopRec();
+            showToast('인쇄 창에서 "PDF로 저장"을 선택해 주세요', true);
+            setTimeout(() => window.print(), 450);
+        }
+        let wasDarkBeforePrint = false;
+        window.addEventListener('beforeprint', () => {
+            const root = document.documentElement;
+            wasDarkBeforePrint = root.classList.contains('dark');
+            root.classList.remove('dark');
+            document.querySelectorAll('img[loading="lazy"]').forEach((img) => { img.loading = 'eager'; });
+        });
+        window.addEventListener('afterprint', () => {
+            if (wasDarkBeforePrint) document.documentElement.classList.add('dark');
+            wasDarkBeforePrint = false;
+        });
+
+        // ===== 컬러 프리셋 (컬러리스트 테마) =====
+        const colorThemes = ['blue', 'orange', 'emerald', 'teal'];
+        const themeNames = { blue: 'Rec.709', orange: 'Golden Hour', emerald: 'Forest Matte', teal: 'Teal Shadows' };
+        const themeMetaColors = { blue: '#3182F6', orange: '#F97316', emerald: '#10B981', teal: '#06B6D4' };
+        function applyThemeUI(name) {
+            const label = themeNames[name] || themeNames.blue;
+            ['themeNameLabel', 'themeNameLabelM'].forEach((id) => {
+                const el = document.getElementById(id);
+                if (el) el.textContent = label;
+            });
+            const meta = document.querySelector('meta[name="theme-color"]');
+            if (meta) meta.setAttribute('content', themeMetaColors[name] || themeMetaColors.blue);
+        }
+        function cycleColorTheme() {
+            const current = document.documentElement.getAttribute('data-theme') || 'blue';
+            const nextIdx = (colorThemes.indexOf(current) + 1) % colorThemes.length;
+            const next = colorThemes[nextIdx];
+            document.documentElement.setAttribute('data-theme', next);
+            try { localStorage.setItem('di-theme', next); } catch (e) {}
+            applyThemeUI(next);
+            showToast(`🎨 컬러 프리셋: ${themeNames[next]}`, true);
+        }
+
+        // ===== 2.39:1 시네마스코프 모드 =====
+        function toggleCinemaScope() {
+            document.body.classList.toggle('cinema-scope-active');
+            const isActive = document.body.classList.contains('cinema-scope-active');
+            const label = document.getElementById('cinemaStateLabel');
+            if (label) label.textContent = isActive ? 'ON' : 'OFF';
+            showToast(isActive ? '🎬 2.39:1 시네마스코프 활성화' : '일반 화면 모드 복귀', true);
+        }
+
+        // ===== 화면 설정(⋯) 메뉴 =====
+        function toggleSettingsMenu(e) {
+            if (e) e.stopPropagation();
+            const menu = document.getElementById('settingsMenu');
+            const btn = document.getElementById('settingsToggle');
+            const open = menu.classList.contains('hidden');
+            menu.classList.toggle('hidden', !open);
+            btn.setAttribute('aria-expanded', String(open));
+        }
+        function closeSettingsMenu() {
+            const menu = document.getElementById('settingsMenu');
+            const btn = document.getElementById('settingsToggle');
+            if (!menu || menu.classList.contains('hidden')) return;
+            menu.classList.add('hidden');
+            btn.setAttribute('aria-expanded', 'false');
+        }
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('#settingsMenu, #settingsToggle')) closeSettingsMenu();
+        });
+
+        // ===== 단축키 안내 모달 =====
+        function toggleKeyboardHelp() {
+            const modal = document.getElementById('keyboardHelpModal');
+            modal.classList.toggle('hidden');
+        }
+
+        // ===== 스크롤 Top 버튼 =====
+        const btnScrollTop = document.getElementById('btnScrollTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                btnScrollTop.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-3');
+                btnScrollTop.classList.add('opacity-100', 'pointer-events-auto', 'translate-y-0');
+            } else {
+                btnScrollTop.classList.add('opacity-0', 'pointer-events-none', 'translate-y-3');
+                btnScrollTop.classList.remove('opacity-100', 'pointer-events-auto', 'translate-y-0');
+            }
+        }, { passive: true });
+
+        // ===== 모바일 메뉴 =====
+        function toggleMobileMenu(force) {
+            const menu = document.getElementById('mobileMenu');
+            const btn = document.getElementById('menuToggle');
+            const open = typeof force === 'boolean' ? force : menu.classList.contains('hidden');
+            menu.classList.toggle('hidden', !open);
+            btn.setAttribute('aria-expanded', String(open));
+            btn.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+        }
+        function mobileNav(id) { toggleMobileMenu(false); scrollToSection(id); }
+
+        // ===== 다크모드 =====
+        function syncDarkUI() {
+            const isDark = document.documentElement.classList.contains('dark');
+            document.getElementById('darkIcon').innerText = isDark ? '☀️' : '🌙';
+        }
+        function toggleDarkMode() {
+            const html = document.documentElement;
+            const toDark = !html.classList.contains('dark');
+            html.classList.toggle('dark', toDark);
+            try { localStorage.setItem('theme', toDark ? 'dark' : 'light'); } catch (e) {}
+            syncDarkUI();
+        }
+        syncDarkUI();
+
+        // ===== 커스텀 커서 =====
+        const cursorDot = document.getElementById('cursor-dot');
+        const cursorRing = document.getElementById('cursor-ring');
+        const fineCursorMQ = window.matchMedia('(min-width: 1024px) and (hover: hover) and (pointer: fine)');
+        let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0, cursorOn = false, cursorRaf = null;
+
+        function cursorLoop() {
+            if (!cursorOn) { cursorRaf = null; return; }
+            ringX += (mouseX - ringX) * 0.18; ringY += (mouseY - ringY) * 0.18;
+            cursorRing.style.left = ringX + 'px'; cursorRing.style.top = ringY + 'px';
+            cursorRaf = requestAnimationFrame(cursorLoop);
+        }
+        function setCursor(on) {
+            cursorOn = on;
+            document.documentElement.classList.toggle('has-custom-cursor', on);
+            if (!on) document.body.classList.remove('hovering');
+            if (on && !cursorRaf) cursorRaf = requestAnimationFrame(cursorLoop);
+        }
+        window.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX; mouseY = e.clientY;
+            cursorDot.style.left = mouseX + 'px'; cursorDot.style.top = mouseY + 'px';
+        }, { passive: true });
+        document.addEventListener('mouseover', (e) => {
+            if (!cursorOn) return;
+            const hit = e.target.closest && e.target.closest('button, a, .card-interactive, [onclick]');
+            document.body.classList.toggle('hovering', !!hit);
+        });
+        setCursor(fineCursorMQ.matches);
+        (fineCursorMQ.addEventListener ? fineCursorMQ.addEventListener.bind(fineCursorMQ, 'change') : fineCursorMQ.addListener.bind(fineCursorMQ))((e) => setCursor(e.matches));
+
+        // ===== 스크롤 등장 모션 =====
+        const revealObserver = new IntersectionObserver((entries, obs) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) { entry.target.classList.add('is-visible'); obs.unobserve(entry.target); }
+            });
+        }, { rootMargin: '0px 0px -10% 0px', threshold: 0.12 });
+        document.querySelectorAll('.reveal-on-scroll').forEach(el => revealObserver.observe(el));
+
+        // ===== 스킬 게이지 =====
+        let skillsAnimated = false;
+        const skillsSection = document.getElementById('skills-section');
+        const skillsObserver = new IntersectionObserver((entries) => {
+            if (entries[0].isIntersecting && !skillsAnimated) {
+                skillsAnimated = true;
+                document.querySelectorAll('.skill-bar').forEach(bar => bar.style.width = bar.getAttribute('data-width'));
+                document.querySelectorAll('.skill-label').forEach(label => {
+                    const target = parseInt(label.getAttribute('data-target'), 10);
+                    if (prefersReduced.matches) { label.innerText = target + '%'; return; }
+                    let count = 0;
+                    const step = target / 35;
+                    const timer = setInterval(() => {
+                        count += step;
+                        if (count >= target) { label.innerText = target + '%'; clearInterval(timer); }
+                        else { label.innerText = Math.floor(count) + '%'; }
+                    }, 25);
+                });
+            }
+        }, { rootMargin: '-20% 0px -20% 0px', threshold: 0.2 });
+        if (skillsSection) skillsObserver.observe(skillsSection);
+
+        // ===== 유튜브 썸네일 폴백 =====
+        function thumbFix(img, isError) {
+            if (img.src.indexOf('/maxresdefault.jpg') !== -1 && (isError || img.naturalWidth <= 120)) {
+                img.src = img.src.replace('maxresdefault', 'hqdefault');
+            }
+        }
+
+        // ===== KBS 다큐 조연출 7편 =====
+        const docuData = [
+            { id: 'ZuxPYXxCm38', badge: '이달의 PD상 수상작', views: '조회수 18만+ 회', title: '[기후위기인간] 1부 : \'기후 재앙\' 미래의 경고가 아닌 현실', desc: '필리핀 바타산 섬 해수면 상승, 인도 가뭄 현장 취재 지원 및 DIT 데이터 총괄.', dur: '47:13', tags: '#다큐조연출 #DIT_데이터관리 #이달의PD상' },
+            { id: 'I0AYFItCZLo', badge: '이달의 PD상 수상작', views: '조회수 7만+ 회', title: '[기후위기인간] 2부 : 사라진 계절 (동해에 나타난 대형 참치)', desc: '동해안 참다랑어 혼획, 제주 바다 연산호 백화 현장 취재. 다기종 소스 분류 및 가편집 전담.', dur: '46:48', tags: '#수중_항공촬영 #본편가편집 #DI컬러파이프라인' },
+            { id: 'l5S6OyB1s5M', badge: '한글 특집 1부', views: '조회수 5만+ 회', title: '[한글 기획] 1부 : 훈민정음 1446 (해례본으로 보는 한글)', desc: '간송미술관 국보 훈민정음 해례본 취재 및 판소리 발성과의 상형 원리 실증 촬영 지원.', dur: '48:55', tags: '#훈민정음해례본 #국보취재 #역사다큐조연출' },
+            { id: 'CFdeYN52F1I', badge: '한글 특집 2부', views: '조회수 7.1천 회', title: '[한글 기획] 2부 : 흥해라 나랏말쌈 (한글 우주)', desc: '칠곡 할머니들의 한글 시와 조선 최초 한글 편지 유물 발굴 현장 로케이션 조율.', dur: '48:55', tags: '#칠곡할매체 #한글편지유물 #로케이션조율' },
+            { id: 'gHrHgD_AEXE', badge: '생명탐사 1부', views: '조회수 2만+ 회', title: '[생존자들] 1부 : 사향노루 삼대(三代) (내레이션: 지진희)', desc: 'DMZ 비무장지대 무인센서 카메라 200대 원격 모니터링 데이터 수집 및 멸종위기종 추적.', dur: '48:43', tags: '#DMZ산악촬영 #사향노루추적 #자연다큐조연출' },
+            { id: 'dx7STl5o7eQ', badge: '생명탐사 2부', views: '조회수 6.3천 회', title: '[생존자들] 2부 : 폐광 박쥐, 철수(撤收)의 지혜', desc: '인간이 떠난 폐광 속 황금박쥐 동면 200일 최초 포착. 동굴 지하수 초저조도 특수 촬영 지원.', dur: '48:37', tags: '#황금박쥐 #동굴특수촬영 #DIT_데이터관리' },
+            { id: 'xzlvgm6Lnjc', badge: '생명탐사 3부', views: '조회수 1.5만 회', title: '[생존자들] 3부 : 상괭이, 바다의 숨', desc: '경남 사천 앞바다와 안강망 어선 동행 취재. 토종 돌고래 상괭이 수중 촬영 코디네이션.', dur: '48:07', tags: '#해양다큐조연출 #수중드론촬영 #토종돌고래_상괭이' }
+        ];
+
+        let docuIndex = 0;
+        const docuPer = () => (window.innerWidth < 640 ? 1 : 2);
+        const docuMax = () => docuData.length - docuPer();
+
+        function renderDocuTrack() {
+            const track = document.getElementById('docuTrack');
+            track.innerHTML = docuData.map(item => `
+                <div class="w-full sm:w-[calc(50%-12px)] flex-shrink-0 card-interactive bg-white dark:bg-dark-surface rounded-3xl border border-toss-border/80 dark:border-dark-border shadow-sm overflow-hidden flex flex-col justify-between">
+                    <div>
+                        <a href="https://youtu.be/${item.id}" target="_blank" rel="noopener noreferrer" aria-label="${item.title} 영상 보기" class="aspect-video bg-gray-100 dark:bg-gray-800 relative block overflow-hidden group">
+                            <img src="https://img.youtube.com/vi/${item.id}/maxresdefault.jpg" alt="${item.title}" loading="lazy" decoding="async" onload="thumbFix(this,false)" onerror="thumbFix(this,true)" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                            <div class="absolute inset-0 bg-black/25 group-hover:bg-black/15 transition flex items-center justify-center">
+                                <div class="w-12 h-9 rounded-2xl bg-white/90 text-toss-textPrimary flex items-center justify-center shadow-md"><svg class="w-4 h-4 fill-current translate-x-0.5 text-toss-textPrimary" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></div>
+                            </div>
+                            <span class="absolute bottom-3 right-3 px-2 py-0.5 rounded-md bg-black/75 text-white text-xs font-medium">${item.dur}</span>
+                        </a>
+                        <div class="p-6 space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400">${item.badge}</span>
+                                <span class="text-xs text-toss-textMuted dark:text-dark-textMuted font-medium">${item.views}</span>
+                            </div>
+                            <h3 class="text-lg font-bold leading-snug">${item.title}</h3>
+                            <p class="text-xs sm:text-sm text-toss-textSecondary dark:text-dark-textSecondary leading-relaxed">${item.desc}</p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-5 pt-1 border-t border-toss-borderLight dark:border-dark-borderLight text-xs text-toss-textMuted dark:text-dark-textMuted">${item.tags}</div>
+                </div>
+            `).join('');
+            updateDocuSlider();
+        }
+
+        function updateDocuSlider() {
+            const track = document.getElementById('docuTrack');
+            const counter = document.getElementById('docuCounter');
+            const per = docuPer();
+            docuIndex = Math.max(0, Math.min(docuIndex, docuMax()));
+            const slidePercent = per === 1 ? 100 : 50;
+            const gapOffset = per === 1 ? 24 : 12;
+            track.style.transform = `translateX(calc(-${docuIndex * slidePercent}% - ${docuIndex * gapOffset}px))`;
+            counter.innerText = per === 1
+                ? `${docuIndex + 1} / ${docuData.length}`
+                : `${docuIndex + 1}–${docuIndex + per} / ${docuData.length}`;
+        }
+        function nextDocuSlide() { docuIndex = (docuIndex >= docuMax()) ? 0 : docuIndex + 1; updateDocuSlider(); }
+        function prevDocuSlide() { docuIndex = (docuIndex <= 0) ? docuMax() : docuIndex - 1; updateDocuSlider(); }
+
+        // ===== 유튜브 20편 =====
+        const ytData = [
+            { id: 'G7Zi3hXO0VM', tag: '필드 실전', sub: '에이밍', title: '티샷에서 방향만 잘 잡아도 10타 Down! 에이밍 팁', desc: '필드 목표지점 에이밍과 OB 방지 셋업을 시각화 가이드 라인으로 연출.', hash: '#티샷에이밍 #OB방지 #필드레슨' },
+            { id: 'z5MXKiQM-x0', tag: 'DIY 기획', sub: '조회수 8.8천', title: '삼천원으로 3배 효과! 슬라이스방지 다운스윙', desc: '생활 소품을 활용한 인아웃 궤도 드릴 아이디어 기획 및 컷편집 총괄.', hash: '#슬라이스방지 #인아웃스윙 #아이템기획' },
+            { id: 'IVKy3VP3AkY', tag: '스윙 드릴', sub: '릴리스', title: '클럽헤드를 던지고 싶다면 이 영상을 주목!', desc: '임팩트 구간 가속감과 릴리스 모션을 강조한 리플레이 슬로우 편집.', hash: '#헤드던지기 #릴리스 #리플레이편집' },
+            { id: 'OgUnvyBZ-Tc', tag: '피팅 체험', sub: '구질 교정', title: '왼쪽으로 가는 드라이버샷! 납 테이프 고민해결', desc: '무게중심 변화와 훅 구질 방지 팁을 알기 쉽게 비교 촬영한 피팅 콘텐츠.', hash: '#골프피팅 #납테이프 #드라이버훅교정' },
+            { id: 'uFY7uYDUOIY', tag: '워밍업', sub: '몸통 회전', title: '몸통 회전의 정석! 5분 만에 하는 몸풀기 연습', desc: '연습장 시작 전 가동 범위를 늘려주는 코어 회전 드릴 시연 연출.', hash: '#몸통회전 #워밍업드릴 #부상예방' },
+            { id: '6gJSo_-I828', tag: '스튜디오 분석', sub: '조회수 1.6만', title: '드라이버 클럽페이스 타점별 스윙 자세 교정', desc: '실내 지속광 조명 설계 및 페이스 타점 인포그래픽 모션 오버레이 적용.', hash: '#조명설계 #모션그래픽 #체류시간' },
+            { id: 'yp1il2-s2G0', tag: '자세 교정', sub: '옷걸이 드릴', title: '치킨 윙! 옷걸이로 만든 연습도구 드릴', desc: '팔꿈치가 벌어지는 동작을 잡아주는 홈트레이닝 드릴 시연 연출.', hash: '#치킨윙방지 #홈트연습 #아이디어기획' },
+            { id: 'ZQF2iL6ULNg', tag: '아이언 레슨', sub: '다운블로', title: '아이언 다운블로 4가지면 뒤땅 끝!', desc: '디봇 생성 원리와 핸드퍼스트 임팩트 모션을 정밀 분석한 시각화 편집.', hash: '#아이언다운블로 #뒤땅탈출 #핸드퍼스트' },
+            { id: 'RLv9Ug4MBKk', tag: '장타 레슨', sub: '어퍼블로', title: '드라이버 장타를 위한 어퍼블로 연습 방법', desc: '찍혀 맞는 골퍼들의 탄도 개선을 위한 궤적 가이드 모션그래픽 삽입.', hash: '#어퍼블로 #드라이버장타 #모션자막' },
+            { id: '2QtkD73MpWo', tag: '퍼팅 홈트', sub: '쇠자 드릴', title: '퍼팅 홈트레이닝! 쇠자를 이용한 스트로크', desc: '집에서 쇠자를 활용해 페이스 앵글 직진성을 잡는 원포인트 레슨 촬영.', hash: '#퍼팅연습 #홈트레이닝 #직진성개선' },
+            { id: 'Yp5-14YJzYM', tag: '역피봇 방지', sub: '하이파이브', title: '백스윙 시 척추 각 유지 하이파이브 드릴', desc: '역피봇 현상을 막기 위한 직관적인 동작 대조 모션 연출.', hash: '#척추각유지 #하이파이브드릴 #스윙축' },
+            { id: 'uPBRIG__UgA', tag: '숏게임', sub: '조회수 1.9만', title: '그린주변 런닝 어프로치샷 5가지 꿀팁!', desc: '야외 자연광 촬영 및 무선 마이크 수음, 손목 각도 슬로우 모션 편집.', hash: '#숏게임마스터 #어프로치 #1인제작' },
+            { id: 'LLgBXhqE9W4', tag: '스윙 축', sub: '명치 고정', title: '몸의 중심 고정! 가슴 중앙 명치에 집중하라', desc: '스웨이를 막는 회전축 가이드라인을 그래픽으로 시각화한 레슨.', hash: '#스웨이방지 #스윙축고정 #중심축레슨' },
+            { id: 'cOy52VTrLBM', tag: '스피드 트레이닝', sub: '부상 예방', title: '부상 없이 간단하게 헤드 스피드 늘리는 법', desc: '스윙 구간별 사운드 이펙트와 자막 강조를 통한 시청 지속 시간 극대화.', hash: '#헤드스피드 #효과음편집 #채널성장' },
+            { id: 'kSGsMLtxJCY', tag: '손목 각도', sub: '슬라이스 교정', title: '백스윙 탑 손목 꺾임으로 인한 슬라이스 교정', desc: '커핑 현상을 방지하는 올바른 평평한 손목 모양 비교 영상 연출.', hash: '#커핑방지 #백스윙탑손목 #슬라이스원인' },
+            { id: 'oSl8adVPwGw', tag: 'DIY 도구', sub: '원심력 체감', title: '원심력과 자연스러운 스윙을 돕는 2000원 도구', desc: '헤드 무게를 손끝으로 느끼게 해주는 저비용 고효율 연습 아이템 소개.', hash: '#스윙원심력 #연습도구제작 #헤드무게느끼기' },
+            { id: '3SrN7mwcNnE', tag: '트러블샷', sub: '생크 교정', title: '생크 탈출 방법! 간단한 방법으로 해결', desc: '갑작스러운 생크로 무너진 멘탈을 잡아주는 셋업 및 궤적 교정 연출.', hash: '#생크해결 #호젤임팩트방지 #스윙궤도' },
+            { id: 'n7qT06UIoBw', tag: '손목/체중이동', sub: '코킹 레슨', title: '아이언 손목의 중요성! 체중이동과 코킹', desc: '초보 골퍼의 풀스윙 완성을 위한 코킹 시점과 체중이동 포인트 전달.', hash: '#아이언코킹 #체중이동 #풀스윙완성' },
+            { id: 'YkVaQ0a9Nh0', tag: '스윙 아크', sub: '비거리', title: '스윙 시 양팔 삼각형 유지로 비거리 증대', desc: '몸통 회전과 일체화된 스윙 아크를 만드는 삼각형 가이드 그래픽 구현.', hash: '#삼각형유지 #몸통회전 #스윙아크' },
+            { id: 'TV64U43yLRI', tag: '종합 드릴', sub: '배치기 교정', title: '헤드업·인아웃·배치기 교정 PVC 드릴', desc: '체형별 문제 동작과 올바른 척추각을 대조하는 화면 분할 연출.', hash: '#얼리익스텐션 #PVC드릴 #화면분할' }
+        ];
+
+        const YT_GAP = 24;
+        let ytStart = 0;
+        let ytPer = null;
+        let ytBusy = false;
+        const ytPerNow = () => (window.innerWidth < 640 ? 1 : 3);
+        const ytPad = () => ytPer * 2;
+
+        function ytCardHTML(item, isClone) {
+            return `
+                <div class="yt-card flex-shrink-0 card-interactive bg-white dark:bg-dark-surface rounded-3xl border border-toss-border/80 dark:border-dark-border shadow-sm overflow-hidden flex flex-col justify-between" ${isClone ? 'aria-hidden="true"' : ''}>
+                    <div>
+                        <a href="https://youtu.be/${item.id}" target="_blank" rel="noopener noreferrer" ${isClone ? 'tabindex="-1"' : ''} aria-label="${item.title} 영상 보기" class="aspect-video bg-gray-100 dark:bg-gray-800 relative block overflow-hidden group">
+                            <img src="https://img.youtube.com/vi/${item.id}/hqdefault.jpg" alt="${item.title}" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                            <div class="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition flex items-center justify-center">
+                                <div class="w-11 h-8 rounded-xl bg-white/90 text-toss-textPrimary flex items-center justify-center shadow-md"><svg class="w-4 h-4 fill-current translate-x-0.5" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></div>
+                            </div>
+                        </a>
+                        <div class="p-5 space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-gray-100 dark:bg-gray-800 text-toss-textSecondary dark:text-dark-textSecondary">${item.tag}</span>
+                                <span class="text-xs text-toss-textMuted dark:text-dark-textMuted font-medium">${item.sub}</span>
+                            </div>
+                            <h4 class="text-base font-bold leading-snug">${item.title}</h4>
+                            <p class="text-xs text-toss-textSecondary dark:text-dark-textSecondary leading-relaxed">${item.desc}</p>
+                        </div>
+                    </div>
+                    <div class="px-5 pb-5 pt-2 border-t border-toss-borderLight dark:border-dark-borderLight text-[11px] text-toss-textMuted dark:text-dark-textMuted">${item.hash}</div>
+                </div>`;
+        }
+
+        function renderYtPages() {
+            const track = document.getElementById('ytPageTrack');
+            if (!track) return;
+            ytPer = ytPerNow();
+            const N = ytData.length, pad = ytPad();
+            let html = '';
+            for (let i = -pad; i < N + pad; i++) {
+                const idx = ((i % N) + N) % N;
+                html += ytCardHTML(ytData[idx], i < 0 || i >= N);
+            }
+            track.innerHTML = html;
+            track.classList.add('gap-6');
+            ytLayout();
+        }
+
+        function ytLayout() {
+            const viewport = document.getElementById('ytViewport');
+            const track = document.getElementById('ytPageTrack');
+            if (!viewport || !track || ytPer === null) return;
+            const w = (viewport.clientWidth - (ytPer - 1) * YT_GAP) / ytPer;
+            track.querySelectorAll('.yt-card').forEach(c => { c.style.width = w + 'px'; });
+            ytSetPos(ytStart, false);
+        }
+
+        function ytSetPos(pos, animate) {
+            const viewport = document.getElementById('ytViewport');
+            const track = document.getElementById('ytPageTrack');
+            const step = (viewport.clientWidth + YT_GAP) / ytPer;
+            track.style.transition = animate ? '' : 'none';
+            track.style.transform = `translateX(${-(pos + ytPad()) * step}px)`;
+            if (!animate) { void track.offsetWidth; track.style.transition = ''; }
+        }
+
+        function ytMove(dir) {
+            if (ytBusy) return;
+            ytBusy = true;
+            const N = ytData.length;
+            const target = ytStart + dir * ytPer;
+            ytSetPos(target, true);
+            setTimeout(() => {
+                ytStart = ((target % N) + N) % N;
+                ytSetPos(ytStart, false);
+                ytBusy = false;
+            }, 520);
+        }
+        function nextYtPage() { ytMove(1); }
+        function prevYtPage() { ytMove(-1); }
+
+        // ===== 라이브커머스 모바일 슬라이더 =====
+        let liveIndex = 0;
+        const totalLive = 3;
+
+        function updateLiveSlider() {
+            const track = document.getElementById('liveTrack');
+            const counter = document.getElementById('liveCounter');
+            if (window.innerWidth >= 768) {
+                track.style.transform = 'none';
+            } else {
+                track.style.transform = `translateX(calc(-${liveIndex * 100}% - ${liveIndex * 24}px))`;
+                if (counter) counter.innerText = `${liveIndex + 1} / ${totalLive}`;
+            }
+        }
+        function nextLiveSlide() { if (window.innerWidth >= 768) return; liveIndex = (liveIndex + 1) % totalLive; updateLiveSlider(); }
+        function prevLiveSlide() { if (window.innerWidth >= 768) return; liveIndex = (liveIndex - 1 + totalLive) % totalLive; updateLiveSlider(); }
+
+        // ===== 온에어 크레딧 =====
+        const creditsData = [
+            { file: '03_credit_sungmul_1.png', title: 'KBS 대기획 [성물 1부]', role: 'DI 어시스트 박상욱' },
+            { file: '07_credit_sungmul_2.png', title: 'KBS 대기획 [성물 2부]', role: 'DI 어시스트 박상욱' },
+            { file: '08_credit_sungmul_3.png', title: 'KBS 대기획 [성물 3부]', role: 'DI 어시스트 박상욱' },
+            { file: '05_credit_docu_pellegrini.png', title: 'KBS 대기획 [성물 4부]', role: 'DI 어시스트 박상욱' },
+            { file: '04_credit_baseball_snubaseball.png', title: '스포츠 다큐 [서울대 야구부]', role: 'DI 어시스트 박상욱' },
+            { file: '06_credit_variety_imonthebeat.png', title: 'KBS 예능 [아이엠 온 더 비트]', role: 'DI 어시스트 박상욱' },
+            { file: '09_credit_sciencewar_4.jpg', title: 'KBS [사이언스워 4화]', role: 'DI 어시스트 박상욱' },
+            { file: '10_credit_sciencewar_5.jpg', title: 'KBS [사이언스워 5화]', role: 'DI 어시스트 박상욱' },
+            { file: 'credit_broadcasting_day.png', title: '방송의날 기획 [지금:여기:우리]', role: 'DI 어시스트 박상욱' },
+            { file: 'credit_trump_returns.png', title: 'KBS 긴급기획 [트럼프 리턴즈]', role: 'DI 어시스트 박상욱' },
+            { file: 'credit_dokdo_1.png', title: 'KBS 50주년 특별기획 [독도평전 1부]', role: 'DI 어시스트 박상욱' },
+            { file: 'credit_dokdo_2.png', title: 'KBS 50주년 특별기획 [독도평전 2부]', role: 'DI 어시스트 박상욱' },
+            { file: 'credit_frog_day.png', title: 'KBS 네트워크 [맹꽁이 울던 날]', role: 'DI 어시스트 박상욱' },
+            { file: 'credit_new_world_1.png', title: 'KBS 대기획 [인간 신세계로부터 1부]', role: 'DI 어시스트 박상욱' },
+            { file: 'credit_new_world_2.png', title: 'KBS 대기획 [인간 신세계로부터 2부]', role: 'DI 어시스트 박상욱' },
+            { file: 'credit_new_world_3.png', title: 'KBS 대기획 [인간 신세계로부터 3부]', role: 'DI 어시스트 박상욱' },
+            { file: 'credit_new_world_4.png', title: 'KBS 대기획 [인간 신세계로부터 4부]', role: 'DI 어시스트 박상욱' },
+            { file: 'credit_wangsan_heowi.jpg', title: 'KBS대구 다큐 [왕산 허위]', role: 'DI 어시스트 박상욱' },
+            { file: 'credit_gokseong.png', title: '다큐 [그들이 유학 왔다! 곡성침공]', role: 'DI 어시스트 박상욱' },
+            { file: 'credit_kimyeonja_glory.png', title: 'KBS 특별기획 [김연자 더 글로리]', role: 'DI 어시스트 박상욱' },
+            { file: 'credit_berlin_arirang.png', title: '다큐인사이트 [베를린 아리랑]', role: 'DI 어시스트 박상욱' },
+            { file: 'credit_victim.jpg', title: '다큐인사이트 [빅팀 (Victim)]', role: 'DI 어시스트 박상욱' },
+            { file: 'credit_glacier_signal.png', title: '다큐인사이트 [빙하의 시그널]', role: 'DI 어시스트 박상욱' },
+            { file: 'credit_coal_mine_120.png', title: '다큐인사이트 [탄광 120년 막장]', role: 'DI 어시스트 박상욱' },
+            { file: 'credit_pachinko_lee.png', title: '다큐인사이트 [파친코와 이민진]', role: 'DI 어시스트 박상욱' },
+            { file: 'credit_goodbye_phantom.png', title: '다큐인사이트 [굿바이 팬텀]', role: 'DI 어시스트 박상욱' },
+            { file: 'credit_arrived_future.png', title: '다큐인사이트 [도착한 미래]', role: 'DI 어시스트 박상욱' },
+            { file: 'credit_us_economy_1.png', title: '미국과 경제 [1부 트럼프 리스크]', role: 'DI 어시스트 박상욱' },
+            { file: 'credit_lost_son.png', title: '다큐인사이트 [아들을 잃어버렸다는 것에 관하여]', role: 'DI 어시스트 박상욱' },
+            { file: 'credit_son_is_coming.png', title: '다큐인사이트 [아들이 오고 있다]', role: 'DI 어시스트 박상욱' },
+            { file: 'credit_american_factory.png', title: '다큐인사이트 [아메리칸 팩토리]', role: 'DI 어시스트 박상욱' },
+            { file: 'credit_having_babies.png', title: '다큐인사이트 [아이 낳는 사람들]', role: 'DI 어시스트 박상욱' },
+            { file: 'credit_unstoppable_sisters.png', title: '다큐인사이트 [언니들은 못 말려]', role: 'DI 어시스트 박상욱' },
+            { file: 'credit_china_exodus.png', title: '엑소더스 [1부 차이나 엑소더스]', role: 'DI 어시스트 박상욱' },
+            { file: 'credit_japan_exodus.png', title: '엑소더스 [2부 재팬 엑소더스]', role: 'DI 어시스트 박상욱' },
+            { file: 'credit_itaewon.jpg', title: '다큐인사이트 [이태원]', role: 'DI 어시스트 박상욱' },
+            { file: 'credit_india_genius_1.png', title: '인도천재 [1편 인도공과대학]', role: 'DI 어시스트 박상욱' },
+            { file: 'credit_india_genius_2.png', title: '인도천재 [2편 브레인 팩토리]', role: 'DI 어시스트 박상욱' },
+            { file: 'credit_hardcore_seoul_2.jpg', title: '하드코어 서울 [2부 내일은 아무도 몰라]', role: 'DI 어시스트 박상욱' },
+            { file: 'credit_hardcore_seoul_1.png', title: '하드코어 서울 [1부 블랙홀]', role: 'DI 어시스트 박상욱' },
+            { file: 'credit_us_economy_2.png', title: '미국과 경제 [2부 이기적인 달러]', role: 'DI 어시스트 박상욱' },
+            { file: 'credit_docu_girl.png', title: '다큐인사이트 [다큐멘터리 걸 GIRL]', role: 'DI 어시스트 박상욱' },
+            { file: 'credit_road_to_paris_woo.png', title: '로드 투 파리 [높이뛰기 우상혁]', role: 'DI 어시스트 박상욱' },
+            { file: 'credit_road_to_paris_park.png', title: '로드 투 파리 [역도 박혜정]', role: 'DI 어시스트 박상욱' },
+            { file: 'credit_boiling_sea.png', title: '다큐인사이트 [끓는 바다]', role: 'DI 어시스트 박상욱' },
+            { file: 'credit_duck_delicious.png', title: '다큐인사이트 [오리, 엄청나게 맛있는]', role: 'DI 어시스트 박상욱' },
+            { file: 'credit_drama_gwimot.png', title: 'KBS 드라마스페셜 [귀못]', role: 'DI 어시스트 박상욱' },
+            { file: 'credit_modern_korea_1.png', title: 'KBS 아카이브 다큐 [모던코리아 1]', role: 'DI 어시스트 박상욱' },
+            { file: 'credit_modern_korea_2.png', title: 'KBS 아카이브 다큐 [모던코리아 2]', role: 'DI 어시스트 박상욱' },
+            { file: 'credit_modern_korea_4.png', title: 'KBS 아카이브 다큐 [모던코리아 4]', role: 'DI 어시스트 박상욱' },
+            { file: 'credit_snu_baseball_1.png', title: '스포츠 다큐 [서울대 야구부 #1]', role: 'DI 어시스트 박상욱' },
+            { file: 'credit_snu_baseball_2.png', title: '스포츠 다큐 [서울대 야구부 #2]', role: 'DI 어시스트 박상욱' },
+            { file: 'credit_snu_baseball_3.png', title: '스포츠 다큐 [서울대 야구부 #3]', role: 'DI 어시스트 박상욱' },
+            { file: 'credit_sisa_direct.png', title: 'KBS 정통 탐사보도 [시사직격]', role: 'DI 어시스트 박상욱' },
+            { file: 'credit_onthebeat_1.png', title: 'KBS 예능 [아이엠 온 더 비트 #1]', role: 'DI 어시스트 박상욱' },
+            { file: 'credit_onthebeat_2.png', title: 'KBS 예능 [아이엠 온 더 비트 #2]', role: 'DI 어시스트 박상욱' },
+            { file: 'credit_onthebeat_3.png', title: 'KBS 예능 [아이엠 온 더 비트 #3]', role: 'DI 어시스트 박상욱' },
+            { file: 'credit_onthebeat_4.png', title: 'KBS 예능 [아이엠 온 더 비트 #4]', role: 'DI 어시스트 박상욱' },
+            { file: 'credit_onthebeat_5.png', title: 'KBS 예능 [아이엠 온 더 비트 #5]', role: 'DI 어시스트 박상욱' },
+            { file: 'credit_onthebeat_6.png', title: 'KBS 예능 [아이엠 온 더 비트 #6]', role: 'DI 어시스트 박상욱' },
+            { file: 'credit_onthebeat_8.png', title: 'KBS 예능 [아이엠 온 더 비트 #8]', role: 'DI 어시스트 박상욱' },
+            { file: 'credit_leechanwon_gift.png', title: 'KBS 추석특집 [이찬원의 선물]', role: 'DI 어시스트 박상욱' },
+            { file: 'credit_temple_buddha.png', title: 'KBS 부처님오신날 기획 [절_붓다의 세상]', role: 'DI 어시스트 박상욱' },
+            { file: 'credit_summer_night_glacier.png', title: 'KBS 공사창립 [한여름 밤의 콘서트 빙하]', role: 'DI 어시스트 박상욱' }
+        ];
+
+        let visibleCreditCount = 8;
+        let currentLightboxIndex = 0;
+
+        function renderCredits() {
+            const grid = document.getElementById('creditGrid');
+            grid.innerHTML = creditsData.slice(0, visibleCreditCount).map((item, index) => `
+                <button type="button" onclick="openLightboxByIndex(${index})" aria-label="${item.title} 크레딧 확대 보기" class="card-interactive text-left w-full bg-white dark:bg-dark-surface rounded-2xl border border-toss-border/80 dark:border-dark-border shadow-sm overflow-hidden group flex flex-col justify-between">
+                    <div class="aspect-video bg-gray-100 dark:bg-gray-800 overflow-hidden relative w-full">
+                        <img src="images/${item.file}" alt="${item.title} 엔딩 크레딧" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                        <div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+                            <span class="text-xs text-white bg-toss-blue px-2.5 py-1 rounded-full font-semibold">확대 🔍</span>
+                        </div>
+                    </div>
+                    <div class="p-3.5 w-full">
+                        <p class="text-xs font-bold truncate">${item.title}</p>
+                        <p class="text-[11px] text-toss-blue font-semibold mt-0.5">${item.role}</p>
+                    </div>
+                </button>
+            `).join('');
+
+            const total = creditsData.length;
+            document.getElementById('creditCounterBadge').innerText = `${Math.min(visibleCreditCount, total)} / ${total}`;
+            document.getElementById('btnLoadMore').classList.toggle('hidden', visibleCreditCount >= total);
+            document.getElementById('btnCollapse').classList.toggle('hidden', visibleCreditCount <= 8);
+        }
+        function loadMoreCredits() { visibleCreditCount = Math.min(visibleCreditCount + 8, creditsData.length); renderCredits(); }
+        function collapseCredits() { visibleCreditCount = 8; renderCredits(); scrollToSection('di-section'); }
+
+        // ===== 라이트박스 =====
+        let lastFocusEl = null;
+        function updateLightboxView() {
+            const item = creditsData[currentLightboxIndex];
+            const img = document.getElementById('lightboxImg');
+            const spinner = document.getElementById('lightboxSpinner');
+            spinner.classList.remove('hidden');
+            img.classList.add('opacity-0');
+            img.onload = () => { spinner.classList.add('hidden'); img.classList.remove('opacity-0'); };
+            img.onerror = () => { spinner.classList.add('hidden'); };
+            img.src = `images/${item.file}`;
+            document.getElementById('lightboxCaption').innerText = `${item.title} - ${item.role}`;
+            document.getElementById('lightboxIndexBadge').innerText = `${currentLightboxIndex + 1} / ${creditsData.length}`;
+        }
+        function openLightboxByIndex(index) {
+            const modal = document.getElementById('lightboxModal');
+            const wasHidden = modal.classList.contains('hidden');
+            currentLightboxIndex = index;
+            updateLightboxView();
+            if (wasHidden) {
+                lastFocusEl = document.activeElement;
+                modal.classList.remove('hidden');
+                lockScroll();
+                document.getElementById('lightboxClose').focus();
+            }
+        }
+        function closeLightbox() {
+            const modal = document.getElementById('lightboxModal');
+            if (modal.classList.contains('hidden')) return;
+            modal.classList.add('hidden');
+            unlockScroll();
+            if (lastFocusEl && lastFocusEl.focus) lastFocusEl.focus();
+        }
+        function prevLightboxSlide(e) { if (e) e.stopPropagation(); currentLightboxIndex = (currentLightboxIndex - 1 + creditsData.length) % creditsData.length; updateLightboxView(); }
+        function nextLightboxSlide(e) { if (e) e.stopPropagation(); currentLightboxIndex = (currentLightboxIndex + 1) % creditsData.length; updateLightboxView(); }
+
+        // ===== 모달 / 클립보드 =====
+        let contactFocusEl = null;
+        function openContactModal() {
+            const modal = document.getElementById('contactModal');
+            if (!modal.classList.contains('hidden')) return;
+            toggleMobileMenu(false);
+            closeSettingsMenu();
+            contactFocusEl = document.activeElement;
+            modal.classList.remove('hidden');
+            lockScroll();
+            document.getElementById('contactClose').focus();
+        }
+        function closeContactModal() {
+            const modal = document.getElementById('contactModal');
+            if (modal.classList.contains('hidden')) return;
+            modal.classList.add('hidden');
+            document.getElementById('copyToast').classList.add('hidden');
+            unlockScroll();
+            if (contactFocusEl && contactFocusEl.focus) contactFocusEl.focus();
+        }
+        function handleBackdropClick(e, id) {
+            if (e.target.id === id) {
+                if (id === 'lightboxModal') closeLightbox();
+                if (id === 'contactModal') closeContactModal();
+                if (id === 'keyboardHelpModal') toggleKeyboardHelp();
+            }
+        }
+
+        let toastTimer = null, globalToastTimer = null;
+        function showToast(msg, ok) {
+            const contactOpen = !document.getElementById('contactModal').classList.contains('hidden');
+            if (contactOpen) {
+                const toast = document.getElementById('copyToast');
+                toast.innerText = msg;
+                toast.classList.remove('hidden', 'text-emerald-600', 'text-amber-600');
+                toast.classList.add(ok ? 'text-emerald-600' : 'text-amber-600');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => toast.classList.add('hidden'), 2500);
+                return;
+            }
+            const g = document.getElementById('globalToast');
+            g.textContent = msg;
+            g.classList.remove('hidden');
+            clearTimeout(globalToastTimer);
+            globalToastTimer = setTimeout(() => g.classList.add('hidden'), 2200);
+        }
+        async function copyToClipboard(id, label) {
+            const el = document.getElementById(id);
+            const text = el.innerText.trim();
+            try {
+                await navigator.clipboard.writeText(text);
+                showToast(`✓ ${label} 클립보드에 복사되었습니다!`, true);
+            } catch (err) {
+                let ok = false;
+                try {
+                    const range = document.createRange();
+                    range.selectNodeContents(el);
+                    const sel = window.getSelection();
+                    sel.removeAllRanges(); sel.addRange(range);
+                    ok = document.execCommand('copy');
+                } catch (e2) {}
+                showToast(ok ? `✓ ${label} 클립보드에 복사되었습니다!` : '복사하지 못했어요. 선택된 텍스트를 직접 복사해 주세요.', ok);
+            }
+        }
+
+        // ===== REC 효과 =====
+        let recOn = false, recStart = 0, recRaf = null, recTimer = null;
+        const REC_MAX_MS = 6000;
+        const pad2 = (n) => String(n).padStart(2, '0');
+        function recTick() {
+            if (!recOn) { recRaf = null; return; }
+            const ms = performance.now() - recStart;
+            const sec = Math.floor(ms / 1000);
+            const ff = Math.floor((ms % 1000) / (1000 / 24));
+            document.getElementById('recTimecode').textContent =
+                `${pad2(Math.floor(sec / 3600))}:${pad2(Math.floor(sec / 60) % 60)}:${pad2(sec % 60)}:${pad2(ff)}`;
+            recRaf = requestAnimationFrame(recTick);
+        }
+        function startRec() {
+            const btn = document.getElementById('recCamBtn');
+            const hint = document.getElementById('recHint');
+            const overlay = document.getElementById('recOverlay');
+            const flash = document.getElementById('recFlash');
+            recOn = true; recStart = performance.now();
+            overlay.classList.remove('opacity-0'); overlay.classList.add('opacity-100');
+            btn.classList.add('rec-live');
+            btn.setAttribute('aria-pressed', 'true');
+            btn.setAttribute('aria-label', '카메라 REC 효과 끄기');
+            hint.textContent = '● REC 중 (R)';
+            hint.classList.add('rec-hint-live');
+            if (!prefersReduced.matches) {
+                flash.style.transition = 'none'; flash.style.opacity = '0.35';
+                void flash.offsetWidth;
+                flash.style.transition = 'opacity 350ms ease-out'; flash.style.opacity = '0';
+            }
+            if (!recRaf) recRaf = requestAnimationFrame(recTick);
+            clearTimeout(recTimer);
+            recTimer = setTimeout(stopRec, REC_MAX_MS);
+        }
+        function stopRec() {
+            if (!recOn) return;
+            recOn = false;
+            clearTimeout(recTimer);
+            const btn = document.getElementById('recCamBtn');
+            const hint = document.getElementById('recHint');
+            const overlay = document.getElementById('recOverlay');
+            overlay.classList.remove('opacity-100'); overlay.classList.add('opacity-0');
+            btn.classList.remove('rec-live');
+            btn.setAttribute('aria-pressed', 'false');
+            btn.setAttribute('aria-label', '카메라 REC 효과 켜기');
+            hint.textContent = '▶ REC 눌러 보기 (R)';
+            hint.classList.remove('rec-hint-live');
+            setTimeout(() => { if (!recOn) document.getElementById('recTimecode').textContent = '00:00:00:00'; }, 350);
+        }
+        function toggleRec() { if (recOn) stopRec(); else startRec(); }
+
+        // ===== 스크롤 진행 바 & 플레이헤드 & 스크롤스파이 =====
+        const spyIds = ['skills-section', 'documentary-section', 'youtube-section', 'ecommerce-section', 'di-section', 'experience'];
+        const progressBar = document.getElementById('scrollProgress');
+        const playheadNeedle = document.getElementById('playheadNeedle');
+        let frameQueued = false, currentSpy = null;
+
+        function onScrollFrame() {
+            frameQueued = false;
+            const max = document.documentElement.scrollHeight - window.innerHeight;
+            const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+            progressBar.style.transform = `scaleX(${ratio})`;
+            if (playheadNeedle) {
+                playheadNeedle.style.left = `${ratio * 100}%`;
+            }
+
+            const line = window.innerHeight * 0.35;
+            let active = null;
+            for (const id of spyIds) {
+                const el = document.getElementById(id);
+                if (el && el.getBoundingClientRect().top <= line) active = id;
+            }
+            if (max > 0 && window.scrollY >= max - 4) active = spyIds[spyIds.length - 1];
+            if (active !== currentSpy) {
+                currentSpy = active;
+                document.querySelectorAll('[data-spy]').forEach((b) => {
+                    const on = b.dataset.spy === active;
+                    b.classList.toggle('nav-active', on);
+                    if (on) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+                });
+            }
+        }
+        function queueScrollFrame() { if (!frameQueued) { frameQueued = true; requestAnimationFrame(onScrollFrame); } }
+        window.addEventListener('scroll', queueScrollFrame, { passive: true });
+        window.addEventListener('resize', queueScrollFrame);
+        onScrollFrame();
+
+        // ===== 숫자 카운트업 =====
+        (function () {
+            const els = document.querySelectorAll('.count-up');
+            const section = document.getElementById('metrics-section');
+            if (!els.length || !section || prefersReduced.matches) return;
+            els.forEach((el) => { el.textContent = '0' + (el.dataset.suffix || ''); });
+            let done = false;
+            const io = new IntersectionObserver((entries) => {
+                if (done || !entries[0].isIntersecting) return;
+                done = true; io.disconnect();
+                const dur = 1300, t0 = performance.now();
+                const ease = (t) => 1 - Math.pow(1 - t, 3);
+                function frame(now) {
+                    const t = Math.min(1, (now - t0) / dur);
+                    els.forEach((el) => {
+                        el.textContent = Math.round(parseInt(el.dataset.to, 10) * ease(t)) + (el.dataset.suffix || '');
+                    });
+                    if (t < 1) requestAnimationFrame(frame);
+                }
+                requestAnimationFrame(frame);
+            }, { threshold: 0.3 });
+            io.observe(section);
+        })();
+
+        // ===== NLE 단축키 엔진 =====
+        window.addEventListener('keydown', (e) => {
+            if (e.ctrlKey || e.metaKey || e.altKey) return;
+            const ae = document.activeElement;
+            const tag = ae ? ae.tagName.toLowerCase() : '';
+            if (['input', 'textarea', 'select'].includes(tag) || (ae && ae.isContentEditable)) return;
+
+            if (e.key === 'Escape') {
+                closeLightbox(); closeContactModal(); toggleMobileMenu(false); closeSettingsMenu(); stopRec();
+                document.getElementById('keyboardHelpModal').classList.add('hidden');
+                return;
+            }
+            if (e.repeat) return;
+
+            const lightboxOpen = !document.getElementById('lightboxModal').classList.contains('hidden');
+            if (lightboxOpen) {
+                if (e.key === 'ArrowLeft') prevLightboxSlide();
+                if (e.key === 'ArrowRight') nextLightboxSlide();
+                return;
+            }
+            if (!document.getElementById('contactModal').classList.contains('hidden')) return;
+
+            switch (e.code) {
+                case 'KeyR': toggleRec(); break;
+                case 'KeyL': nextYtPage(); nextDocuSlide(); break;
+                case 'KeyJ': prevYtPage(); prevDocuSlide(); break;
+                case 'KeyC': toggleCinemaScope(); break;
+                case 'KeyD': toggleDarkMode(); break;
+                case 'KeyP': e.preventDefault(); saveAsPDF(); break;
+                case 'Slash': if (e.shiftKey) toggleKeyboardHelp(); break;
+            }
+        });
+
+        // ===== 스와이프 연결 =====
+        addSwipe(document.getElementById('docuViewport'), nextDocuSlide, prevDocuSlide);
+        addSwipe(document.getElementById('ytViewport'), nextYtPage, prevYtPage);
+        addSwipe(document.getElementById('liveViewport'), nextLiveSlide, prevLiveSlide);
+        addSwipe(document.getElementById('lightboxModal'), () => nextLightboxSlide(), () => prevLightboxSlide());
+
+        // ===== 리사이즈 =====
+        let resizeTimer = null;
+        window.addEventListener('resize', () => {
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(() => {
+                if (ytPerNow() !== ytPer) renderYtPages(); else ytLayout();
+                updateDocuSlider();
+                updateLiveSlider();
+                if (window.innerWidth >= 640) toggleMobileMenu(false);
+            }, 150);
+        });
+
+        // ===== 초기 렌더링 =====
+        renderDocuTrack();
+        renderYtPages();
+        renderCredits();
+        updateLiveSlider();
+        applyThemeUI(document.documentElement.getAttribute('data-theme') || 'blue');
+        window.addEventListener('load', () => { ytLayout(); updateLiveSlider(); });
+    </script>
+
+    <!-- Vercel Web Analytics 추적 코드 -->
+    <script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
