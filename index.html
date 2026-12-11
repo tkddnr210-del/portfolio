@@ -1245,10 +1245,7 @@
         </div>
 
         <div class="overflow-hidden rounded-3xl border border-toss-border/80 dark:border-dark-border bg-black shadow-xl">
-            <video class="block w-full aspect-video" controls playsinline preload="metadata" aria-label="EMBER CRAFT 최종 완성본 영상">
-                <source src="videos/ember-craft-final.mp4" type="video/mp4">
-                브라우저가 HTML 비디오 재생을 지원하지 않습니다.
-            </video>
+            <iframe class="block w-full aspect-video" src="https://www.youtube-nocookie.com/embed/aJsvmxsmbS8?enablejsapi=1&amp;playsinline=1&amp;controls=1&amp;rel=0" title="EMBER CRAFT final color grade" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
         </div>
 
         <div class="space-y-5">
@@ -1260,8 +1257,8 @@
                 <span class="text-xs font-semibold text-toss-textMuted dark:text-dark-textMuted">보정 전 (AI 원본) <span class="mx-1">↔</span> 보정 후 (DI 색보정 완료)</span>
             </div>
             <div id="emberComparison" class="comparison-frame relative aspect-video w-full overflow-hidden rounded-3xl border border-toss-border/80 dark:border-dark-border bg-black shadow-xl" style="--compare-position: 50%;" aria-label="색보정 전후 영상 비교">
-                <video id="emberAfterVideo" class="absolute inset-0 h-full w-full object-contain" src="videos/ember-craft-final.mp4" autoplay muted loop playsinline preload="auto" aria-label="최종 색보정 영상"></video>
-                <video id="emberBeforeVideo" class="comparison-before absolute inset-0 h-full w-full object-contain" src="videos/ember-craft-before.mp4?v=2" autoplay muted loop playsinline preload="auto" aria-label="색보정 전 원본 AI 영상"></video>
+                <iframe id="emberAfterVideo" class="absolute inset-0 h-full w-full object-contain" src="https://www.youtube-nocookie.com/embed/aJsvmxsmbS8?enablejsapi=1&amp;playsinline=1&amp;controls=0&amp;rel=0&amp;autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=aJsvmxsmbS8" title="최종 색보정 영상" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                <iframe id="emberBeforeVideo" class="comparison-before absolute inset-0 h-full w-full object-contain" src="https://www.youtube-nocookie.com/embed/FasPT0_Izr0?enablejsapi=1&amp;playsinline=1&amp;controls=0&amp;rel=0&amp;autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=FasPT0_Izr0" title="색보정 전 원본 AI 영상" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe>
 
                 <span class="pointer-events-none absolute left-4 top-4 z-10 rounded-full bg-black/70 px-3 py-1.5 text-[10px] sm:text-xs font-bold tracking-wide text-white">보정 전 (AI 원본)</span>
                 <span class="pointer-events-none absolute right-4 top-4 z-10 rounded-full bg-black/70 px-3 py-1.5 text-[10px] sm:text-xs font-bold tracking-wide text-white">보정 후 (DI 색보정 완료)</span>
@@ -1700,17 +1697,21 @@
             }, { passive: true });
         }
 
-        // ===== EMBER CRAFT 색보정 비교 플레이어 =====
+        // ===== EMBER CRAFT YouTube comparison player =====
         (function () {
             const frame = document.getElementById('emberComparison');
-            const before = document.getElementById('emberBeforeVideo');
-            const after = document.getElementById('emberAfterVideo');
+            const beforeFrame = document.getElementById('emberBeforeVideo');
+            const afterFrame = document.getElementById('emberAfterVideo');
             const handle = frame && frame.querySelector('.comparison-handle');
             const status = document.getElementById('emberCompareStatus');
-            if (!frame || !before || !after || !handle || !status) return;
+            if (!frame || !beforeFrame || !afterFrame || !handle || !status) return;
 
+            let beforePlayer = null;
+            let afterPlayer = null;
+            let readyCount = 0;
             let position = 50;
             let syncFrame = null;
+
             function setPosition(value) {
                 position = Math.min(100, Math.max(0, value));
                 frame.style.setProperty('--compare-position', `${position}%`);
@@ -1722,53 +1723,64 @@
                 setPosition(((clientX - bounds.left) / bounds.width) * 100);
             }
             function syncTime() {
-                if (before.readyState < 1 || after.readyState < 1) return;
-                if (Math.abs(before.currentTime - after.currentTime) > 0.12) {
-                    try {
-                        after.currentTime = before.currentTime;
-                    } catch (error) {
-                        status.textContent = '비교 영상의 재생 시점을 동기화하지 못했습니다.';
-                    }
+                if (readyCount < 2) return;
+                const beforeTime = beforePlayer.getCurrentTime();
+                if (Math.abs(beforeTime - afterPlayer.getCurrentTime()) > 0.2) {
+                    afterPlayer.seekTo(beforeTime, true);
                 }
             }
-            function syncPlayback(source, target) {
-                if (source.paused) {
-                    if (!target.paused) target.pause();
-                    return;
-                }
-                if (target.paused) {
-                    target.play().catch(() => {
-                        status.textContent = '비교 영상 자동 재생이 차단되었습니다. 영상 영역을 눌러 재생해 주세요.';
-                    });
-                }
+            function syncPlayback(event, target) {
+                if (!target) return;
+                const playing = event.data === YT.PlayerState.PLAYING;
+                if (playing && target.getPlayerState() !== YT.PlayerState.PLAYING) target.playVideo();
+                if (!playing && event.data === YT.PlayerState.PAUSED &&
+                    target.getPlayerState() === YT.PlayerState.PLAYING) target.pauseVideo();
             }
             function syncWhilePlaying() {
                 syncFrame = null;
                 syncTime();
-                if (!before.paused && !before.ended) syncFrame = requestAnimationFrame(syncWhilePlaying);
+                if (beforePlayer && beforePlayer.getPlayerState() === YT.PlayerState.PLAYING) {
+                    syncFrame = requestAnimationFrame(syncWhilePlaying);
+                }
             }
-
-            before.addEventListener('play', () => {
-                syncPlayback(before, after);
-                if (syncFrame === null) syncFrame = requestAnimationFrame(syncWhilePlaying);
-            });
-            after.addEventListener('play', () => syncPlayback(after, before));
-            before.addEventListener('pause', () => syncPlayback(before, after));
-            after.addEventListener('pause', () => syncPlayback(after, before));
-            before.addEventListener('timeupdate', syncTime);
-            before.addEventListener('seeked', syncTime);
-            before.addEventListener('loadedmetadata', syncTime);
-            after.addEventListener('loadedmetadata', syncTime);
-            before.addEventListener('error', () => {
-                status.textContent = '색보정 전 영상(videos/ember-craft-before.mp4)을 불러오지 못했습니다.';
-            });
-            after.addEventListener('error', () => {
-                status.textContent = '최종 색보정 영상(videos/ember-craft-final.mp4)을 불러오지 못했습니다.';
-            });
-            before.addEventListener('ended', () => {
-                if (syncFrame !== null) cancelAnimationFrame(syncFrame);
-                syncFrame = null;
-            });
+            function onPlayerReady(event) {
+                event.target.mute();
+                readyCount += 1;
+                if (readyCount === 2) {
+                    beforePlayer.playVideo();
+                    afterPlayer.playVideo();
+                }
+            }
+            function initPlayers() {
+                if (!window.YT || !window.YT.Player || beforePlayer || afterPlayer) return;
+                beforePlayer = new YT.Player(beforeFrame, {
+                    events: {
+                        onReady: onPlayerReady,
+                        onStateChange: (event) => syncPlayback(event, afterPlayer)
+                    }
+                });
+                afterPlayer = new YT.Player(afterFrame, {
+                    events: {
+                        onReady: onPlayerReady,
+                        onStateChange: (event) => syncPlayback(event, beforePlayer)
+                    }
+                });
+            }
+            if (window.YT && window.YT.Player) {
+                initPlayers();
+            } else {
+                const previousCallback = window.onYouTubeIframeAPIReady;
+                window.onYouTubeIframeAPIReady = function () {
+                    if (typeof previousCallback === 'function') previousCallback();
+                    initPlayers();
+                };
+                if (!document.getElementById('youtube-iframe-api')) {
+                    const api = document.createElement('script');
+                    api.id = 'youtube-iframe-api';
+                    api.src = 'https://www.youtube.com/iframe_api';
+                    document.head.appendChild(api);
+                }
+            }
 
             handle.addEventListener('pointerdown', (event) => {
                 if (event.button !== undefined && event.button !== 0) return;
