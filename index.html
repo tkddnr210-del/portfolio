@@ -773,6 +773,7 @@
             border-color: var(--editorial-rule) !important;
             box-shadow: none !important;
         }
+        body.editorial-site #bike-race-section > div:last-child,
         body.editorial-site #ai-commercial-section > div:last-child {
             padding: 22px 0;
             border: 0 !important;
@@ -780,6 +781,7 @@
             border-bottom: 1px solid var(--editorial-rule) !important;
             background: transparent !important;
         }
+        body.editorial-site #bike-race-section > div:last-child h3,
         body.editorial-site #ai-commercial-section > div:last-child h3 {
             border-color: var(--editorial-rule) !important;
         }
@@ -1305,15 +1307,39 @@
             <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-toss-blueLight dark:bg-blue-950/60 text-toss-blue text-xs font-semibold border border-blue-200/50 dark:border-blue-800/40">
                 AI_TVC_Project_03 · 최종 색보정 완료
             </div>
-            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">사막 바이크 레이스: 풀스로틀</h2>
+            <div class="space-y-2">
+                <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">사막 바이크 레이스: 풀스로틀 (100% 생성형 AI)</h2>
+                <p class="text-sm font-semibold text-toss-textSecondary dark:text-dark-textSecondary">1인 총괄 (기획 · AI 영상/사운드 생성 · 편집 · DI 색보정) <span class="mx-1 text-toss-textMuted">|</span> 실사 촬영 0%</p>
+            </div>
             <p class="max-w-4xl text-sm sm:text-base leading-relaxed text-toss-textSecondary dark:text-dark-textSecondary">
-                뜨거운 사막 위를 질주하는 바이크 레이싱 시퀀스 — 최종 색보정 완료 포트폴리오 영상 (AI_TVC_Project_03)
+                뜨거운 사막 위를 질주하는 바이크 레이싱을 생성형 AI로 구현한 시퀀스입니다. 컷마다 달라지는 AI 영상의 색감을 다빈치 리졸브 DI 색보정으로 통일하고, 모래먼지와 강한 햇빛의 질감, 속도감 있는 편집 리듬을 살려 완성했습니다.
             </p>
             <a href="https://youtu.be/fo5L3vvuSug" target="_blank" rel="noopener noreferrer" class="inline-block text-sm font-semibold text-toss-blue hover:underline">YouTube에서 보기 ↗</a>
         </div>
 
         <div class="overflow-hidden rounded-3xl border border-toss-border/80 dark:border-dark-border bg-black shadow-xl">
             <iframe class="block w-full aspect-video" src="https://www.youtube-nocookie.com/embed/fo5L3vvuSug?enablejsapi=1&amp;playsinline=1&amp;controls=1&amp;rel=0" title="사막 바이크 레이스: 풀스로틀" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+
+        <div class="rounded-3xl border border-toss-border/80 dark:border-dark-border bg-white dark:bg-dark-surface p-6 sm:p-8 shadow-sm">
+            <h3 class="text-lg font-bold border-b border-toss-borderLight dark:border-dark-borderLight pb-4">제작 파이프라인</h3>
+            <ol class="mt-6 grid gap-6 md:grid-cols-3">
+                <li class="space-y-2">
+                    <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-toss-blueLight dark:bg-blue-950/60 text-toss-blue text-sm font-extrabold">1</span>
+                    <h4 class="text-sm font-bold">비주얼·모션 생성</h4>
+                    <p class="text-xs leading-relaxed text-toss-textSecondary dark:text-dark-textSecondary">Gemini API와 Google Flow로 컷별 구도, 바이크 움직임, 사막의 조명 톤을 일관되게 설계하고 생성했습니다.</p>
+                </li>
+                <li class="space-y-2">
+                    <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-toss-blueLight dark:bg-blue-950/60 text-toss-blue text-sm font-extrabold">2</span>
+                    <h4 class="text-sm font-bold">사운드 디자인</h4>
+                    <p class="text-xs leading-relaxed text-toss-textSecondary dark:text-dark-textSecondary">ElevenLabs로 엔진음, 바람 소리 등 효과음을 만들고 영상에 싱크를 맞췄습니다.</p>
+                </li>
+                <li class="space-y-2">
+                    <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-toss-blueLight dark:bg-blue-950/60 text-toss-blue text-sm font-extrabold">3</span>
+                    <h4 class="text-sm font-bold">편집·DI 색보정 마스터링</h4>
+                    <p class="text-xs leading-relaxed text-toss-textSecondary dark:text-dark-textSecondary">다빈치 리졸브에서 컷 편집과 색보정, 오디오 믹싱까지 마무리했습니다.</p>
+                </li>
+            </ol>
         </div>
     </section>
 
