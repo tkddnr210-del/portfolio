@@ -612,6 +612,71 @@
             aspect-ratio: 2.15 / 1;
             object-fit: cover;
         }
+        body.editorial-site .hero-collage {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 4px;
+        }
+        body.editorial-site .hero-collage .collage-tile {
+            position: relative;
+            aspect-ratio: 16 / 9;
+            overflow: hidden;
+            border: 0;
+            padding: 0;
+            background: #101113;
+        }
+        body.editorial-site .hero-collage .collage-main {
+            grid-column: span 2;
+            grid-row: span 2;
+            aspect-ratio: auto;
+        }
+        body.editorial-site .hero-collage .collage-wide {
+            grid-column: span 2;
+            aspect-ratio: 32 / 9;
+        }
+        body.editorial-site .hero-collage img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            aspect-ratio: auto;
+            object-fit: cover;
+            transition: transform .4s ease;
+        }
+        body.editorial-site .hero-collage .collage-live img {
+            object-position: center 30%;
+        }
+        body.editorial-site .hero-collage .collage-tile:hover img {
+            transform: scale(1.04);
+        }
+        body.editorial-site .hero-collage .collage-tile > span {
+            position: absolute;
+            left: 6px;
+            bottom: 6px;
+            padding: 3px 7px;
+            background: rgba(0, 0, 0, .7);
+            color: #fff;
+            font-size: 10px;
+            font-weight: 700;
+            text-align: left;
+        }
+        @media (max-width: 640px) {
+            body.editorial-site .hero-collage {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            body.editorial-site .hero-collage .collage-wide {
+                aspect-ratio: 32 / 9;
+            }
+            body.editorial-site .hero-collage .collage-main {
+                grid-row: span 1;
+                aspect-ratio: 16 / 9;
+            }
+            body.editorial-site .hero-collage .collage-tile > span {
+                left: 4px;
+                bottom: 4px;
+                font-size: 9px;
+            }
+        }
         body.editorial-site .hero-feature figcaption {
             display: flex;
             align-items: center;
@@ -1132,10 +1197,42 @@
             </aside>
         </div>
         <figure class="hero-feature">
-            <img src="https://img.youtube.com/vi/fo5L3vvuSug/maxresdefault.jpg" alt="사막 바이크 레이스: 풀스로틀 영상의 한 장면" onload="if(this.naturalWidth<=120)this.src='https://img.youtube.com/vi/fo5L3vvuSug/hqdefault.jpg'" onerror="this.onerror=null;this.src='https://img.youtube.com/vi/fo5L3vvuSug/hqdefault.jpg'">
+            <div class="hero-collage">
+                <button type="button" class="collage-tile collage-main" onclick="scrollToSection('bike-race-section')">
+                    <img src="https://img.youtube.com/vi/fo5L3vvuSug/maxresdefault.jpg" alt="" decoding="async" onload="if(this.naturalWidth<=120)this.src='https://img.youtube.com/vi/fo5L3vvuSug/hqdefault.jpg'" onerror="this.onerror=null;this.src='https://img.youtube.com/vi/fo5L3vvuSug/hqdefault.jpg'">
+                    <span>AI 영상 · 사막 바이크 레이스</span>
+                </button>
+                <button type="button" class="collage-tile collage-wide" onclick="scrollToSection('ai-commercial-section')">
+                    <img src="images/collage/ember.jpg" alt="" decoding="async">
+                    <span>AI 광고 · EMBER CRAFT</span>
+                </button>
+                <button type="button" class="collage-tile" onclick="scrollToSection('documentary-section')">
+                    <img src="https://img.youtube.com/vi/ZuxPYXxCm38/hqdefault.jpg" alt="" decoding="async">
+                    <span>KBS 다큐 조연출</span>
+                </button>
+                <button type="button" class="collage-tile" onclick="scrollToSection('youtube-section')">
+                    <img src="https://img.youtube.com/vi/G7Zi3hXO0VM/hqdefault.jpg" alt="" decoding="async">
+                    <span>유튜브 제작</span>
+                </button>
+                <button type="button" class="collage-tile" onclick="scrollToSection('di-section')">
+                    <img src="images/collage/di1.jpg" alt="" decoding="async">
+                    <span>DI · 성물 4부</span>
+                </button>
+                <button type="button" class="collage-tile" onclick="scrollToSection('di-section')">
+                    <img src="images/collage/di2.jpg" alt="" decoding="async">
+                    <span>DI · 성물 1부</span>
+                </button>
+                <button type="button" class="collage-tile" onclick="scrollToSection('di-section')">
+                    <img src="images/collage/di3.jpg" alt="" decoding="async">
+                    <span>DI · 아이엠 온 더 비트</span>
+                </button>
+                <button type="button" class="collage-tile collage-live" onclick="scrollToSection('ecommerce-section')">
+                    <img src="images/collage/live.jpg" alt="" decoding="async">
+                    <span>라이브커머스</span>
+                </button>
+            </div>
             <figcaption>
-                <span><strong>대표 프로젝트 02</strong>사막 바이크 레이스: 풀스로틀</span>
-                <button type="button" onclick="scrollToSection('bike-race-section')">작업 내용 보기 <span aria-hidden="true">↘</span></button>
+                <span><strong>작업 모아보기</strong>AI 영상 · 방송 연출 · DI 색보정 · 콘텐츠 제작</span>
             </figcaption>
         </figure>
         <div class="hero-bottomline">
